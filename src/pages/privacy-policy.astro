@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildBreadcrumbJsonLd } from '../lib/seo.mjs';
+
+const siteUrl = Astro.site?.toString() || 'https://yojanasetu.pages.dev';
+const breadcrumbs = buildBreadcrumbJsonLd(
+  [
+    { name: 'होम', path: '/' },
+    { name: 'प्राइवेसी पॉलिसी', path: '/privacy-policy/' }
+  ],
+  siteUrl
+);
+---
+
+<BaseLayout
+  title="प्राइवेसी पॉलिसी (Privacy Policy) | योजनासेतु"
+  description="योजनासेतु की गोपनीयता नीति — कुकीज़, Google AdSense विज्ञापन और डेटा सुरक्षा संबंधी जानकारी।"
+  canonicalPath="/privacy-policy/"
+  jsonLd={breadcrumbs}
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+    <h1 class="text-3xl font-extrabold text-indigo">प्राइवेसी पॉलिसी (Privacy Policy)</h1>
+    <div class="editorial-card p-6 sm:p-8 bg-paper space-y-4 text-sm sm:text-base text-ink/90 leading-relaxed">
+      <p><strong>अंतिम अद्यतन:</strong> दिसंबर 2026</p>
+      <p>
+        <strong>योजनासेतु (YojanaSetu)</strong> पर आपकी गोपनीयता हमारे लिए अत्यंत महत्वपूर्ण है। यह नीति बताती है कि हमारी वेबसाइट का उपयोग करते समय किस प्रकार की तकनीकी जानकारी उपयोग हो सकती है।
+      </p>
+
+      <h2 class="text-lg font-bold text-indigo pt-2">1. व्यक्तिगत जानकारी</h2>
+      <p>
+        हमारी वेबसाइट पर योजनाओं की जानकारी पढ़ने के लिए किसी पंजीकरण, लॉगिन, आधार नंबर या बैंक विवरण की आवश्यकता नहीं है। दस्तावेज़ चेकलिस्ट और अक्षर-आकार जैसी सेटिंग्स केवल आपके अपने ब्राउज़र (Local Storage) में सुरक्षित रहती हैं।
+      </p>
+
+      <h2 class="text-lg font-bold text-indigo pt-2">2. लॉग फ़ाइलें और कुकीज़ (Cookies)</h2>
+      <p>
+        वेबसाइट की सुरक्षा, ट्रैफिक विश्लेषण और बेहतर उपयोगकर्ता अनुभव के लिए मानक ब्राउज़र कुकीज़ या सर्वर लॉग (जैसे ब्राउज़र प्रकार, भाषा, समय) का उपयोग हो सकता है।
+      </p>
+
+      <h2 class="text-lg font-bold text-indigo pt-2">3. Google AdSense और तृतीय-पक्ष विज्ञापन</h2>
+      <p>
+        भविष्य में वेबसाइट के संचालन हेतु Google AdSense या अन्य तृतीय-पक्ष विज्ञापन नेटवर्क उपयोग किए जा सकते हैं। Google जैसी कंपनियां आपकी पिछली वेबसाइट विज़िट के आधार पर प्रासंगिक विज्ञापन दिखाने के लिए कुकीज़ (जैसे DART/DoubleClick कुकी) का उपयोग कर सकती हैं। उपयोगकर्ता Google Ads Settings पर जाकर पर्सनलाइज़्ड विज्ञापन बंद कर सकते हैं।
+      </p>
+
+      <h2 class="text-lg font-bold text-indigo pt-2">4. बाहरी सरकारी वेबसाइटों के लिंक</h2>
+      <p>
+        हमारी वेबसाइट पर आधिकारिक सरकारी वेबसाइटों (<code>.gov.in</code> / <code>.nic.in</code>) के बाहरी लिंक दिए जाते हैं। उन वेबसाइटों की अपनी गोपनीयता नीतियां लागू होती हैं।
+      </p>
+    </div>
+  </article>
+</BaseLayout>

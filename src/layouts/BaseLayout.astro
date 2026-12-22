@@ -1,0 +1,104 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { toAbsoluteUrl } from '../lib/seo.mjs';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  ogImage = '/images/og-default.jpg',
+  ogType = 'website',
+  jsonLd
+} = Astro.props;
+
+const siteUrl = Astro.site?.toString() || 'https://yojanasetu.pages.dev';
+const canonicalUrl = toAbsoluteUrl(canonicalPath, siteUrl);
+const absoluteOgImage = toAbsoluteUrl(ogImage, siteUrl);
+const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT || '';
+const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+---
+
+<!doctype html>
+<html lang="hi" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="hi-IN" href={canonicalUrl} />
+    <link rel="alternate" type="application/rss+xml" title="योजनासेतु ताज़ा अपडेट RSS" href="/rss.xml" />
+
+    <!-- OpenGraph / WhatsApp Share -->
+    <meta property="og:locale" content="hi_IN" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="योजनासेतु (YojanaSetu)" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={absoluteOgImage} />
+    <meta property="og:image:alt" content={title} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteOgImage} />
+
+    <meta name="theme-color" content="#14213D" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Devanagari Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap"
+      rel="stylesheet"
+    />
+
+    {adsenseClient && (
+      <script
+        async
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
+        crossorigin="anonymous"
+      />
+    )}
+
+    {schemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+
+    <script is:inline>
+      try {
+        const savedScale = localStorage.getItem('ys_font_scale');
+        if (savedScale && ['normal', 'large', 'xlarge'].includes(savedScale)) {
+          document.documentElement.setAttribute('data-font-scale', savedScale);
+        }
+      } catch {}
+    </script>
+  </head>
+  <body class="bg-ivory text-ink antialiased flex flex-col min-h-screen">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-indigo focus:text-white focus:px-4 focus:py-2 focus:rounded-lg"
+    >
+      मुख्य सामग्री पर जाएं
+    </a>
+    <Header />
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

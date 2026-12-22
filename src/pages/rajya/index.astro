@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TrustBanner from '../../components/TrustBanner.astro';
+import { loadStates, loadAllSchemes } from '../../lib/catalog.mjs';
+import { buildBreadcrumbJsonLd } from '../../lib/seo.mjs';
+
+const [states, schemes] = await Promise.all([loadStates(), loadAllSchemes()]);
+const siteUrl = Astro.site?.toString() || 'https://yojanasetu.pages.dev';
+
+const centralCount = schemes.filter((s) => s.stateSlug === 'central').length;
+const regionOrder = [
+  'उत्तर भारत',
+  'मध्य भारत',
+  'पूर्व भारत',
+  'पश्चिम भारत',
+  'उत्तर-पश्चिम भारत',
+  'दक्षिण भारत',
+  'पूर्वोत्तर भारत',
+  'केंद्र शासित प्रदेश'
+];
+
+const grouped = regionOrder
+  .map((region) => ({
+    region,
+    items: states.filter((s) => s.regionHi === region)
+  }))
+  .filter((g) => g.items.length > 0);
+
+const breadcrumbs = buildBreadcrumbJsonLd(
+  [
+    { name: 'होम', path: '/' },
+    { name: 'सभी राज्य व केंद्र शासित प्रदेश', path: '/rajya/' }
+  ],
+  siteUrl
+);
+---
+
+<BaseLayout
+  title="भारत के सभी 28 राज्य और 8 केंद्र शासित प्रदेश की सरकारी योजनाएं | योजनासेतु"
+  description="अपने राज्य या केंद्र शासित प्रदेश (UP, Bihar, MP, Rajasthan, Maharashtra, Delhi, Assam, Tamil Nadu व सभी 36 क्षेत्र) की सरकारी योजनाओं व आधिकारिक पोर्टल की पूरी सूची।"
+  canonicalPath="/rajya/"
+  jsonLd={breadcrumbs}
+>
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-8">
+    <nav class="text-xs text-muted mb-3" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-saffron">होम</a> / <span class="text-indigo font-semibold">सभी 28 राज्य व 8 UT</span>
+    </nav>
+
+    <div class="editorial-card p-6 sm:p-8 bg-paper mb-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="px-3 py-1 rounded-full trust-pill text-xs font-bold">पूरा भारत कवरेज</span>
+          <h1 class="text-2xl sm:text-4xl font-extrabold text-indigo mt-2">
+            सभी 28 राज्यों और 8 केंद्र शासित प्रदेशों की योजनाएं
+          </h1>
+          <p class="text-sm sm:text-base text-muted mt-1.5 max-w-3xl">
+            अपना राज्य चुनें — हर राज्य पेज पर आपको उस राज्य की विशेष सरकारी योजनाओं के साथ-साथ {centralCount} राष्ट्रीय/केंद्रीय योजनाओं और राज्य के आधिकारिक .gov.in पोर्टल की जानकारी मिलेगी।
+          </p>
+        </div>
+
+        <div class="w-full md:w-72">
+          <label for="state-quick-search" class="block text-xs font-bold text-indigo mb-1">राज्य का नाम खोजें</label>
+          <input
+            id="state-quick-search"
+            type="search"
+            placeholder="जैसे: उत्तर प्रदेश, Bihar, Delhi..."
+            class="w-full rounded-xl border border-line bg-ivory px-3.5 py-2.5 text-sm focus:outline-none focus:border-saffron"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="space-y-10">
+      {grouped.map((group) => (
+        <section class="state-region-group">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-indigo mb-4 pb-2 border-b border-line flex items-center justify-between">
+            <span>{group.region}</span>
+            <span class="text-xs font-bold text-muted">{group.items.length} क्षेत्र</span>
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            {group.items.map((st) => {
+              const stateSpecificCount = schemes.filter((sc) => sc.stateSlug === st.slug).length;
+              return (
+                <a
+                  href={`/rajya/${st.slug}/`}
+                  data-state-search={`${st.nameHi} ${st.nameEn} ${st.capitalHi} ${st.slug}`.toLowerCase()}
+                  class="state-card-item editorial-card p-5 flex flex-col justify-between gap-3 group"
+                >
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-parchment text-indigo">
+                        {st.type === 'state' ? 'राज्य' : 'केंद्र शासित'}
+                      </span>
+                      <span class="text-xs font-semibold text-emerald">
+                        {stateSpecificCount + centralCount} योजनाएं
+                      </span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-indigo mt-2 group-hover:text-saffron transition">
+                      {st.nameHi}
+                    </h3>
+                    <div class="text-xs text-muted">{st.nameEn} • राजधानी: {st.capitalHi}</div>
+                  </div>
+                  <div class="pt-3 border-t border-line flex items-center justify-between text-xs font-bold">
+                    <span class="text-saffron">राज्य की योजनाएं देखें →</span>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <TrustBanner />
+
+  <script is:inline>
+    (function () {
+      const searchEl = document.getElementById('state-quick-search');
+      const cards = Array.from(document.querySelectorAll('.state-card-item'));
+      const groups = Array.from(document.querySelectorAll('.state-region-group'));
+      if (!searchEl) return;
+
+      searchEl.addEventListener('input', () => {
+        const q = searchEl.value.trim().toLowerCase();
+        cards.forEach((card) => {
+          const hay = card.getAttribute('data-state-search') || '';
+          card.style.display = !q || hay.includes(q) ? '' : 'none';
+        });
+        groups.forEach((g) => {
+          const anyVisible = Array.from(g.querySelectorAll('.state-card-item')).some(
+            (c) => c.style.display !== 'none'
+          );
+          g.style.display = anyVisible ? '' : 'none';
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

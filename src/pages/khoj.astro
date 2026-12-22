@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EligibilityFinder from '../components/EligibilityFinder.astro';
+import TrustBanner from '../components/TrustBanner.astro';
+import { loadStates, loadCategories, loadAllSchemes } from '../lib/catalog.mjs';
+import { buildBreadcrumbJsonLd } from '../lib/seo.mjs';
+
+const [states, categories, schemes] = await Promise.all([
+  loadStates(),
+  loadCategories(),
+  loadAllSchemes()
+]);
+
+const siteUrl = Astro.site?.toString() || 'https://yojanasetu.pages.dev';
+const breadcrumbs = buildBreadcrumbJsonLd(
+  [
+    { name: 'होम', path: '/' },
+    { name: 'पात्रता खोजें', path: '/khoj/' }
+  ],
+  siteUrl
+);
+---
+
+<BaseLayout
+  title="अपने लिए सरकारी योजना खोजें (Smart Eligibility Finder) | योजनासेतु"
+  description="अपना राज्य, वर्ग (किसान, महिला, छात्र, बुजुर्ग, व्यापारी) और श्रेणी चुनकर तुरंत जानें आप किन सरकारी योजनाओं के लिए पात्र हैं।"
+  canonicalPath="/khoj/"
+  jsonLd={breadcrumbs}
+>
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-6">
+    <nav class="text-xs text-muted mb-4" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-saffron">होम</a> / <span class="text-indigo font-semibold">पात्रता खोजें</span>
+    </nav>
+
+    <EligibilityFinder states={states} categories={categories} schemes={schemes} compact={false} />
+  </section>
+
+  <TrustBanner />
+</BaseLayout>

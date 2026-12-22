@@ -1,0 +1,146 @@
+---
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/', label: 'होम' },
+  { href: '/yojana/', label: 'सभी योजनाएं' },
+  { href: '/rajya/', label: 'सभी 28 राज्य व 8 UT' },
+  { href: '/khoj/', label: 'पात्रता खोजें' },
+  { href: '/updates/', label: 'ताज़ा अपडेट' }
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur-md">
+  <!-- Trust & Accessibility Top Bar -->
+  <div class="bg-indigo text-white text-xs sm:text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
+        <span>आधिकारिक सरकारी स्रोतों (.gov.in) पर आधारित स्वतंत्र हिंदी जानकारी पोर्टल</span>
+      </div>
+      <div class="flex items-center gap-1.5" aria-label="अक्षर का आकार बदलें">
+        <span class="text-white/75 hidden sm:inline mr-1">पढ़ने का आकार:</span>
+        <button
+          type="button"
+          data-scale-btn="normal"
+          class="px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 transition font-medium cursor-pointer"
+          title="सामान्य अक्षर"
+        >अ</button>
+        <button
+          type="button"
+          data-scale-btn="large"
+          class="px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 transition font-semibold cursor-pointer"
+          title="बड़े अक्षर"
+        >अ+</button>
+        <button
+          type="button"
+          data-scale-btn="xlarge"
+          class="px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 transition font-bold cursor-pointer"
+          title="बहुत बड़े अक्षर"
+        >अ++</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Nav -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+    <a href="/" class="flex items-center gap-3 group shrink-0">
+      <svg class="w-10 h-10 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="#14213D" />
+        <path d="M16 48V30C16 21.1634 23.1634 14 32 14C40.8366 14 48 21.1634 48 30V48" stroke="#D95D14" stroke-width="5" stroke-linecap="round" />
+        <path d="M24 48V31C24 26.5817 27.5817 23 32 23C36.4183 23 40 26.5817 40 31V48" stroke="#FAF8F4" stroke-width="4" stroke-linecap="round" />
+        <circle cx="32" cy="36" r="4" fill="#157F56" />
+      </svg>
+      <div>
+        <div class="text-xl sm:text-2xl font-extrabold text-indigo tracking-tight leading-none group-hover:text-saffron transition">
+          योजनासेतु
+        </div>
+        <div class="text-[11px] sm:text-xs text-muted font-medium mt-0.5">
+          केंद्र व राज्यों की सरल सरकारी जानकारी
+        </div>
+      </div>
+    </a>
+
+    <!-- Desktop Links -->
+    <nav class="hidden lg:flex items-center gap-1" aria-label="मुख्य नेविगेशन">
+      {navLinks.map((link) => {
+        const isActive =
+          link.href === '/'
+            ? currentPath === '/'
+            : currentPath.startsWith(link.href);
+        return (
+          <a
+            href={link.href}
+            class:list={[
+              'px-3.5 py-2 rounded-lg text-sm font-semibold transition',
+              isActive
+                ? 'bg-saffron-soft text-saffron'
+                : 'text-ink hover:bg-parchment hover:text-indigo'
+            ]}
+          >
+            {link.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href="/khoj/"
+        class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-saffron text-white text-sm font-bold shadow-sm hover:bg-indigo transition"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" />
+        </svg>
+        <span>योजना खोजें</span>
+      </a>
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="lg:hidden p-2 rounded-lg border border-line text-indigo hover:bg-parchment cursor-pointer"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="मेनू खोलें"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Nav -->
+  <nav id="mobile-nav" class="hidden lg:hidden border-t border-line bg-paper px-4 py-3 space-y-1" aria-label="मोबाइल नेविगेशन">
+    {navLinks.map((link) => (
+      <a
+        href={link.href}
+        class="block px-3 py-2.5 rounded-lg text-base font-semibold text-ink hover:bg-parchment"
+      >
+        {link.label}
+      </a>
+    ))}
+  </nav>
+</header>
+
+<script is:inline>
+  (function () {
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    if (toggle && mobileNav) {
+      toggle.addEventListener('click', () => {
+        const isHidden = mobileNav.classList.toggle('hidden');
+        toggle.setAttribute('aria-expanded', String(!isHidden));
+      });
+    }
+
+    document.querySelectorAll('[data-scale-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const scale = btn.getAttribute('data-scale-btn') || 'normal';
+        document.documentElement.setAttribute('data-font-scale', scale);
+        try {
+          localStorage.setItem('ys_font_scale', scale);
+        } catch {}
+      });
+    });
+  })();
+</script>

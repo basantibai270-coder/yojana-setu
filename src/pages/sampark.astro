@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildBreadcrumbJsonLd } from '../lib/seo.mjs';
+
+const siteUrl = Astro.site?.toString() || 'https://yojanasetu.pages.dev';
+const breadcrumbs = buildBreadcrumbJsonLd(
+  [
+    { name: 'होम', path: '/' },
+    { name: 'संपर्क करें', path: '/sampark/' }
+  ],
+  siteUrl
+);
+---
+
+<BaseLayout
+  title="संपर्क करें (Contact Us) | योजनासेतु"
+  description="योजनासेतु संपादकीय टीम से सुधार, नई योजना जोड़ने या किसी प्रश्न के लिए संपर्क करें।"
+  canonicalPath="/sampark/"
+  jsonLd={breadcrumbs}
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+    <h1 class="text-3xl font-extrabold text-indigo">संपर्क करें (Contact Us)</h1>
+    <div class="editorial-card p-6 sm:p-8 bg-paper space-y-5 text-ink/90 leading-relaxed">
+      <p>
+        यदि आपको किसी योजना की जानकारी, अंतिम तिथि या आधिकारिक लिंक में किसी सुधार की आवश्यकता लगे, अथवा आप अपने राज्य की किसी नई योजना का सुझाव देना चाहते हैं, तो आप हमसे संपर्क कर सकते हैं।
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 rounded-xl bg-ivory border border-line">
+          <h2 class="font-bold text-indigo mb-1">संपादकीय एवं सुधार ईमेल</h2>
+          <p class="text-sm text-muted">योजना सुधार व कॉपीराइट/स्रोत सूचना हेतु:</p>
+          <p class="font-bold text-saffron mt-1">contact@yojanasetu.in</p>
+        </div>
+        <div class="p-4 rounded-xl bg-ivory border border-line">
+          <h2 class="font-bold text-indigo mb-1">सरकारी सहायता हेल्पलाइन (नोट)</h2>
+          <p class="text-sm text-muted">आवेदन की स्थिति या खाते की समस्या हेतु संबंधित योजना के टोल-फ्री सरकारी नंबर (जैसे PM-KISAN: 155261 / Ayushman: 14555) पर कॉल करें।</p>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-xl bg-emerald-soft border border-emerald/25 text-sm">
+        <strong>सावधानी:</strong> कृपया ईमेल या किसी भी संदेश में अपना आधार नंबर, बैंक खाता पिन, OTP या निजी दस्तावेज़ न भेजें। हम किसी व्यक्ति का फॉर्म नहीं भरते।
+      </div>
+    </div>
+  </article>
+</BaseLayout>

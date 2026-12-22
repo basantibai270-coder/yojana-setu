@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SchemeCard from '../../components/SchemeCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import {
+  loadStates,
+  loadCategories,
+  loadAllSchemes,
+  getSchemesForState
+} from '../../lib/catalog.mjs';
+import { buildBreadcrumbJsonLd } from '../../lib/seo.mjs';
+
+export async function getStaticPaths() {
+  const [states, categories, schemes] = await Promise.all([
+    loadStates(),
+    loadCategories(),
+    loadAllSchemes()
+  ]);
+
+  const categoryMap = Object.fromEntries(categories.map((c) => [c.slug, c]));
+
+  return states.map((state) => ({
+    params: { slug: state.slug },
+    props: {
+      state,
+      allStates: states,
+      categoryMap,
+      ...getSchemesForState(schemes, state.slug)
+    }
+  }));
+}
+
+const { state, categoryMap, stateSchemes, centralSchemes } = Astro.props;
+const siteUrl = Astro.site?.toString() || 'https://yojanasetu.pages.dev';
+const portalDomain = new URL(state.officialPortalUrl).hostname.replace(/^www\./, '');
+
+const breadcrumbs = buildBreadcrumbJsonLd(
+  [
+    { name: 'होम', path: '/' },
+    { name: 'सभी राज्य व UT', path: '/rajya/' },
+    { name: state.nameHi, path: `/rajya/${state.slug}/` }
+  ],
+  siteUrl
+);
+---
+
+<BaseLayout
+  title={`${state.nameHi} की सरकारी योजनाएं 2026 (${state.nameEn} Schemes) | योजनासेतु`}
+  description={`${state.nameHi} (${state.nameEn}) राज्य की प्रमुख सरकारी योजनाएं, आधिकारिक पोर्टल (${portalDomain}) और ${state.nameHi} में लागू सभी केंद्रीय योजनाओं की सरल हिंदी जानकारी।`}
+  canonicalPath={`/rajya/${state.slug}/`}
+  jsonLd={breadcrumbs}
+>
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-12">
+    <nav class="text-xs sm:text-sm text-muted mb-4" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-saffron">होम</a> /{' '}
+      <a href="/rajya/" class="hover:text-saffron">सभी राज्य व UT</a> /{' '}
+      <span class="text-indigo font-semibold">{state.nameHi}</span>
+    </nav>
+
+    <!-- State Header Card -->
+    <div class="editorial-card p-6 sm:p-8 bg-paper mb-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="space-y-2.5 max-w-3xl">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-3 py-1 rounded-full bg-indigo text-white text-xs font-bold">
+            {state.type === 'state' ? 'भारतीय राज्य' : 'केंद्र शासित प्रदेश'}
+          </span>
+          <span class="px-3 py-1 rounded-full bg-parchment text-indigo text-xs font-bold">
+            {state.regionHi} • राजधानी: {state.capitalHi}
+          </span>
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-indigo">
+          {state.nameHi} ({state.nameEn}) की सरकारी योजनाएं
+        </h1>
+
+        <p class="text-sm sm:text-base text-muted leading-relaxed">
+          {state.nameHi} के नागरिकों के लिए विशेष राज्य योजनाएं और पूरे देश में लागू {centralSchemes.length} प्रमुख केंद्रीय कल्याणकारी योजनाओं का पूरा विवरण, पात्रता व आवेदन लिंक।
+        </p>
+      </div>
+
+      <div class="shrink-0 flex flex-col gap-2.5 bg-ivory p-4 rounded-xl border border-line">
+        <div class="text-xs text-muted">आधिकारिक राज्य पोर्टल</div>
+        <div class="font-bold text-sm text-indigo">{state.portalNameHi}</div>
+        <a
+          href={state.officialPortalUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald hover:bg-indigo text-white text-sm font-bold transition"
+        >
+          <span>{portalDomain} खोलें ↗</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- State-specific Schemes -->
+    <section class="mb-12">
+      <div class="flex items-end justify-between gap-2 mb-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-saffron">विशेष राज्य योजना</span>
+          <h2 class="text-2xl font-extrabold text-indigo mt-0.5">
+            {state.nameHi} की प्रमुख राज्य योजनाएं
+          </h2>
+        </div>
+        <a href={`/khoj/?state=${state.slug}`} class="text-sm font-bold text-saffron hover:underline">
+          {state.nameHi} में पात्रता जांचें →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {stateSchemes.map((scheme) => (
+          <SchemeCard
+            scheme={scheme}
+            stateName={state.nameHi}
+            categoryName={categoryMap[scheme.category]?.shortNameHi || 'राज्य योजना'}
+          />
+        ))}
+      </div>
+    </section>
+
+    <AdSlot slotId="state-mid-slot" format="horizontal" />
+
+    <!-- Central Schemes Applicable in this State -->
+    <section>
+      <div class="mb-5">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald">राष्ट्रीय योजना कवरेज</span>
+        <h2 class="text-2xl font-extrabold text-indigo mt-0.5">
+          {state.nameHi} के नागरिकों के लिए लागू केंद्रीय योजनाएं
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {centralSchemes.map((scheme) => (
+          <SchemeCard
+            scheme={scheme}
+            stateName="केंद्र सरकार"
+            categoryName={categoryMap[scheme.category]?.shortNameHi || 'केंद्रीय योजना'}
+          />
+        ))}
+      </div>
+    </section>
+  </section>
+</BaseLayout>

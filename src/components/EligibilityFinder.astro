@@ -1,0 +1,232 @@
+---
+interface Props {
+  states: Array<{ slug: string; nameHi: string; nameEn: string }>;
+  categories: Array<{ slug: string; nameHi: string }>;
+  schemes: Array<{
+    slug: string;
+    titleHi: string;
+    shortTitleHi: string;
+    summaryHi: string;
+    category: string;
+    stateSlug: string;
+    beneficiaries: string[];
+    benefitHighlightHi: string;
+    officialUrl: string;
+    image: string;
+  }>;
+  compact?: boolean;
+}
+
+const { states, categories, schemes, compact = false } = Astro.props;
+
+const beneficiaryOptions = [
+  { value: 'all', label: 'सभी नागरिक' },
+  { value: 'kisan', label: 'किसान' },
+  { value: 'mahila', label: 'महिला / गृहिणी' },
+  { value: 'chhatra', label: 'छात्र / छात्रा' },
+  { value: 'yuva', label: 'युवा / नौकरीपेशा' },
+  { value: 'varishth', label: 'वरिष्ठ नागरिक (60+)' },
+  { value: 'garib-parivar', label: 'गरीब / राशन कार्ड परिवार' },
+  { value: 'vyapari', label: 'दुकानदार / छोटा व्यापार' },
+  { value: 'shramik', label: 'कारीगर / श्रमिक' }
+];
+
+const stateMap = Object.fromEntries([
+  ['central', 'केंद्र सरकार (पूरे भारत)'],
+  ...states.map((s) => [s.slug, s.nameHi])
+]);
+---
+
+<section class="editorial-card p-5 sm:p-7 bg-paper" id="yojana-finder-widget">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+    <div>
+      <span class="inline-block text-xs font-bold uppercase tracking-wider text-saffron bg-saffron-soft px-2.5 py-1 rounded-full mb-1.5">
+        स्मार्ट पात्रता खोजक
+      </span>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-indigo">
+        अपने लिए सही सरकारी योजना खोजें
+      </h2>
+      <p class="text-sm text-muted mt-0.5">
+        अपना राज्य और वर्ग चुनें — तुरंत जानें आपके लिए कौन-सी राज्य और केंद्रीय योजनाएं उपलब्ध हैं।
+      </p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+    <div>
+      <label for="finder-query" class="block text-xs font-bold text-indigo mb-1">खोज शब्द (नाम लिखें)</label>
+      <input
+        id="finder-query"
+        type="search"
+        placeholder="जैसे: किसान, आवास, छात्रवृत्ति..."
+        class="w-full rounded-xl border border-line bg-ivory px-3.5 py-2.5 text-sm focus:outline-none focus:border-saffron"
+      />
+    </div>
+
+    <div>
+      <label for="finder-state" class="block text-xs font-bold text-indigo mb-1">आपका राज्य / UT</label>
+      <select
+        id="finder-state"
+        class="w-full rounded-xl border border-line bg-ivory px-3.5 py-2.5 text-sm focus:outline-none focus:border-saffron"
+      >
+        <option value="all">पूरा भारत (केंद्र + सभी राज्य)</option>
+        <option value="central">केवल केंद्रीय योजनाएं</option>
+        {states.map((s) => (
+          <option value={s.slug}>{s.nameHi} ({s.nameEn})</option>
+        ))}
+      </select>
+    </div>
+
+    <div>
+      <label for="finder-beneficiary" class="block text-xs font-bold text-indigo mb-1">आप किस वर्ग से हैं?</label>
+      <select
+        id="finder-beneficiary"
+        class="w-full rounded-xl border border-line bg-ivory px-3.5 py-2.5 text-sm focus:outline-none focus:border-saffron"
+      >
+        {beneficiaryOptions.map((opt) => (
+          <option value={opt.value}>{opt.label}</option>
+        ))}
+      </select>
+    </div>
+
+    <div>
+      <label for="finder-category" class="block text-xs font-bold text-indigo mb-1">योजना की श्रेणी</label>
+      <select
+        id="finder-category"
+        class="w-full rounded-xl border border-line bg-ivory px-3.5 py-2.5 text-sm focus:outline-none focus:border-saffron"
+      >
+        <option value="all">सभी श्रेणियाँ</option>
+        {categories.map((c) => (
+          <option value={c.slug}>{c.nameHi}</option>
+        ))}
+      </select>
+    </div>
+  </div>
+
+  <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+    <div id="finder-status" class="text-sm font-semibold text-emerald">
+      कुल {schemes.length} योजनाएं उपलब्ध
+    </div>
+    <button
+      type="button"
+      id="finder-reset"
+      class="text-xs font-bold text-saffron hover:underline cursor-pointer"
+    >
+      फ़िल्टर रीसेट करें
+    </button>
+  </div>
+
+  <div id="finder-results" class="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+</section>
+
+<script
+  is:inline
+  define:vars={{
+    schemesData: schemes,
+    stateMap,
+    compactMode: compact
+  }}
+>
+  (function () {
+    const queryEl = document.getElementById('finder-query');
+    const stateEl = document.getElementById('finder-state');
+    const benEl = document.getElementById('finder-beneficiary');
+    const catEl = document.getElementById('finder-category');
+    const statusEl = document.getElementById('finder-status');
+    const resultsEl = document.getElementById('finder-results');
+    const resetEl = document.getElementById('finder-reset');
+
+    if (!queryEl || !stateEl || !benEl || !catEl || !resultsEl || !statusEl) return;
+
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('q')) queryEl.value = params.get('q');
+      if (params.get('state')) stateEl.value = params.get('state');
+      if (params.get('ben')) benEl.value = params.get('ben');
+      if (params.get('cat')) catEl.value = params.get('cat');
+    } catch {}
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function render() {
+      const q = queryEl.value.trim().toLowerCase();
+      const stateVal = stateEl.value;
+      const benVal = benEl.value;
+      const catVal = catEl.value;
+
+      const matched = schemesData.filter((s) => {
+        if (stateVal !== 'all') {
+          if (stateVal === 'central') {
+            if (s.stateSlug !== 'central') return false;
+          } else {
+            if (s.stateSlug !== stateVal && s.stateSlug !== 'central') return false;
+          }
+        }
+        if (benVal !== 'all' && !s.beneficiaries.includes(benVal)) return false;
+        if (catVal !== 'all' && s.category !== catVal) return false;
+        if (q) {
+          const hay = `${s.titleHi} ${s.shortTitleHi} ${s.summaryHi} ${s.benefitHighlightHi} ${s.slug}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      // Show state-specific schemes before central when a specific state is selected
+      matched.sort((a, b) => {
+        if (stateVal !== 'all' && stateVal !== 'central') {
+          if (a.stateSlug === stateVal && b.stateSlug !== stateVal) return -1;
+          if (b.stateSlug === stateVal && a.stateSlug !== stateVal) return 1;
+        }
+        return 0;
+      });
+
+      const hasFilter = q || stateVal !== 'all' || benVal !== 'all' || catVal !== 'all';
+      const limit = compactMode && !hasFilter ? 6 : 24;
+      const shown = matched.slice(0, limit);
+
+      statusEl.textContent = matched.length
+        ? `आपके लिए ${matched.length} उपयुक्त योजनाएं मिलीं${matched.length > shown.length ? ` (प्रमुख ${shown.length} दिखाई जा रही हैं)` : ''}`
+        : 'इन फ़िल्टर से कोई सीधी योजना नहीं मिली — कृपया वर्ग या श्रेणी बदलकर देखें।';
+
+      resultsEl.innerHTML = shown
+        .map((s) => {
+          const stateLabel = stateMap[s.stateSlug] || 'सरकारी योजना';
+          return `
+            <a href="/yojana/${encodeURIComponent(s.slug)}/" class="block p-4 rounded-xl border border-line bg-ivory/70 hover:bg-white hover:border-saffron transition group">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo text-white">${escapeHtml(stateLabel)}</span>
+                <span class="text-[11px] font-bold text-saffron">${escapeHtml(s.benefitHighlightHi)}</span>
+              </div>
+              <h3 class="font-bold text-indigo text-base group-hover:text-saffron transition leading-snug">${escapeHtml(s.shortTitleHi)}</h3>
+              <p class="text-xs text-muted mt-1.5 line-clamp-2 leading-relaxed">${escapeHtml(s.summaryHi)}</p>
+              <div class="mt-2.5 text-xs font-bold text-emerald">विवरण पढ़ें →</div>
+            </a>
+          `;
+        })
+        .join('');
+    }
+
+    [queryEl, stateEl, benEl, catEl].forEach((el) => {
+      el.addEventListener('input', render);
+      el.addEventListener('change', render);
+    });
+
+    if (resetEl) {
+      resetEl.addEventListener('click', () => {
+        queryEl.value = '';
+        stateEl.value = 'all';
+        benEl.value = 'all';
+        catEl.value = 'all';
+        render();
+      });
+    }
+
+    render();
+  })();
+</script>

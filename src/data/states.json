@@ -1,0 +1,362 @@
+[
+  {
+    "slug": "uttar-pradesh",
+    "nameHi": "उत्तर प्रदेश",
+    "nameEn": "Uttar Pradesh",
+    "type": "state",
+    "regionHi": "उत्तर भारत",
+    "capitalHi": "लखनऊ",
+    "officialPortalUrl": "https://up.gov.in/",
+    "portalNameHi": "उत्तर प्रदेश सरकार आधिकारिक पोर्टल"
+  },
+  {
+    "slug": "bihar",
+    "nameHi": "बिहार",
+    "nameEn": "Bihar",
+    "type": "state",
+    "regionHi": "पूर्व भारत",
+    "capitalHi": "पटना",
+    "officialPortalUrl": "https://state.bihar.gov.in/",
+    "portalNameHi": "बिहार सरकार आधिकारिक पोर्टल"
+  },
+  {
+    "slug": "madhya-pradesh",
+    "nameHi": "मध्य प्रदेश",
+    "nameEn": "Madhya Pradesh",
+    "type": "state",
+    "regionHi": "मध्य भारत",
+    "capitalHi": "भोपाल",
+    "officialPortalUrl": "https://mp.gov.in/",
+    "portalNameHi": "मध्य प्रदेश शासन आधिकारिक पोर्टल"
+  },
+  {
+    "slug": "rajasthan",
+    "nameHi": "राजस्थान",
+    "nameEn": "Rajasthan",
+    "type": "state",
+    "regionHi": "उत्तर-पश्चिम भारत",
+    "capitalHi": "जयपुर",
+    "officialPortalUrl": "https://rajasthan.gov.in/",
+    "portalNameHi": "राजस्थान सरकार जन कल्याण पोर्टल"
+  },
+  {
+    "slug": "maharashtra",
+    "nameHi": "महाराष्ट्र",
+    "nameEn": "Maharashtra",
+    "type": "state",
+    "regionHi": "पश्चिम भारत",
+    "capitalHi": "मुंबई",
+    "officialPortalUrl": "https://www.maharashtra.gov.in/",
+    "portalNameHi": "महाराष्ट्र शासन आधिकारिक पोर्टल"
+  },
+  {
+    "slug": "haryana",
+    "nameHi": "हरियाणा",
+    "nameEn": "Haryana",
+    "type": "state",
+    "regionHi": "उत्तर भारत",
+    "capitalHi": "चंडीगढ़",
+    "officialPortalUrl": "https://haryana.gov.in/",
+    "portalNameHi": "हरियाणा सरकार आधिकारिक पोर्टल"
+  },
+  {
+    "slug": "punjab",
+    "nameHi": "पंजाब",
+    "nameEn": "Punjab",
+    "type": "state",
+    "regionHi": "उत्तर भारत",
+    "capitalHi": "चंडीगढ़",
+    "officialPortalUrl": "https://punjab.gov.in/",
+    "portalNameHi": "पंजाब सरकार आधिकारिक पोर्टल"
+  },
+  {
+    "slug": "uttarakhand",
+    "nameHi": "उत्तराखंड",
+    "nameEn": "Uttarakhand",
+    "type": "state",
+    "regionHi": "उत्तर भारत",
+    "capitalHi": "देहरादून",
+    "officialPortalUrl": "https://uk.gov.in/",
+    "portalNameHi": "उत्तराखंड शासन आधिकारिक पोर्टल"
+  },
+  {
+    "slug": "himachal-pradesh",
+    "nameHi": "हिमाचल प्रदेश",
+    "nameEn": "Himachal Pradesh",
+    "type": "state",
+    "regionHi": "उत्तर भारत",
+    "capitalHi": "शिमला",
+    "officialPortalUrl": "https://himachal.nic.in/",
+    "portalNameHi": "हिमाचल प्रदेश सरकार पोर्टल"
+  },
+  {
+    "slug": "chhattisgarh",
+    "nameHi": "छत्तीसगढ़",
+    "nameEn": "Chhattisgarh",
+    "type": "state",
+    "regionHi": "मध्य भारत",
+    "capitalHi": "रायपुर",
+    "officialPortalUrl": "https://cgstate.gov.in/",
+    "portalNameHi": "छत्तीसगढ़ शासन आधिकारिक पोर्टल"
+  },
+  {
+    "slug": "jharkhand",
+    "nameHi": "झारखंड",
+    "nameEn": "Jharkhand",
+    "type": "state",
+    "regionHi": "पूर्व भारत",
+    "capitalHi": "रांची",
+    "officialPortalUrl": "https://www.jharkhand.gov.in/",
+    "portalNameHi": "झारखंड सरकार आधिकारिक पोर्टल"
+  },
+  {
+    "slug": "west-bengal",
+    "nameHi": "पश्चिम बंगाल",
+    "nameEn": "West Bengal",
+    "type": "state",
+    "regionHi": "पूर्व भारत",
+    "capitalHi": "कोलकाता",
+    "officialPortalUrl": "https://wb.gov.in/",
+    "portalNameHi": "पश्चिम बंगाल सरकार पोर्टल"
+  },
+  {
+    "slug": "odisha",
+    "nameHi": "ओडिशा",
+    "nameEn": "Odisha",
+    "type": "state",
+    "regionHi": "पूर्व भारत",
+    "capitalHi": "भुवनेश्वर",
+    "officialPortalUrl": "https://odisha.gov.in/",
+    "portalNameHi": "ओडिशा सरकार आधिकारिक पोर्टल"
+  },
+  {
+    "slug": "gujarat",
+    "nameHi": "गुजरात",
+    "nameEn": "Gujarat",
+    "type": "state",
+    "regionHi": "पश्चिम भारत",
+    "capitalHi": "गांधीनगर",
+    "officialPortalUrl": "https://gujaratindia.gov.in/",
+    "portalNameHi": "गुजरात सरकार आधिकारिक पोर्टल"
+  },
+  {
+    "slug": "goa",
+    "nameHi": "गोवा",
+    "nameEn": "Goa",
+    "type": "state",
+    "regionHi": "पश्चिम भारत",
+    "capitalHi": "पणजी",
+    "officialPortalUrl": "https://www.goa.gov.in/",
+    "portalNameHi": "गोवा सरकार आधिकारिक पोर्टल"
+  },
+  {
+    "slug": "andhra-pradesh",
+    "nameHi": "आंध्र प्रदेश",
+    "nameEn": "Andhra Pradesh",
+    "type": "state",
+    "regionHi": "दक्षिण भारत",
+    "capitalHi": "अमरावती",
+    "officialPortalUrl": "https://www.ap.gov.in/",
+    "portalNameHi": "आंध्र प्रदेश सरकार पोर्टल"
+  },
+  {
+    "slug": "telangana",
+    "nameHi": "तेलंगाना",
+    "nameEn": "Telangana",
+    "type": "state",
+    "regionHi": "दक्षिण भारत",
+    "capitalHi": "हैदराबाद",
+    "officialPortalUrl": "https://www.telangana.gov.in/",
+    "portalNameHi": "तेलंगाना सरकार आधिकारिक पोर्टल"
+  },
+  {
+    "slug": "karnataka",
+    "nameHi": "कर्नाटक",
+    "nameEn": "Karnataka",
+    "type": "state",
+    "regionHi": "दक्षिण भारत",
+    "capitalHi": "बेंगलुरु",
+    "officialPortalUrl": "https://www.karnataka.gov.in/",
+    "portalNameHi": "कर्नाटक सरकार आधिकारिक पोर्टल"
+  },
+  {
+    "slug": "kerala",
+    "nameHi": "केरल",
+    "nameEn": "Kerala",
+    "type": "state",
+    "regionHi": "दक्षिण भारत",
+    "capitalHi": "तिरुवनंतपुरम",
+    "officialPortalUrl": "https://kerala.gov.in/",
+    "portalNameHi": "केरल सरकार आधिकारिक पोर्टल"
+  },
+  {
+    "slug": "tamil-nadu",
+    "nameHi": "तमिलनाडु",
+    "nameEn": "Tamil Nadu",
+    "type": "state",
+    "regionHi": "दक्षिण भारत",
+    "capitalHi": "चेन्नई",
+    "officialPortalUrl": "https://www.tn.gov.in/",
+    "portalNameHi": "तमिलनाडु सरकार आधिकारिक पोर्टल"
+  },
+  {
+    "slug": "assam",
+    "nameHi": "असम",
+    "nameEn": "Assam",
+    "type": "state",
+    "regionHi": "पूर्वोत्तर भारत",
+    "capitalHi": "दिसपुर",
+    "officialPortalUrl": "https://assam.gov.in/",
+    "portalNameHi": "असम सरकार आधिकारिक पोर्टल"
+  },
+  {
+    "slug": "arunachal-pradesh",
+    "nameHi": "अरुणाचल प्रदेश",
+    "nameEn": "Arunachal Pradesh",
+    "type": "state",
+    "regionHi": "पूर्वोत्तर भारत",
+    "capitalHi": "ईटानगर",
+    "officialPortalUrl": "https://arunachalpradesh.gov.in/",
+    "portalNameHi": "अरुणाचल प्रदेश सरकार पोर्टल"
+  },
+  {
+    "slug": "manipur",
+    "nameHi": "मणिपुर",
+    "nameEn": "Manipur",
+    "type": "state",
+    "regionHi": "पूर्वोत्तर भारत",
+    "capitalHi": "इंफाल",
+    "officialPortalUrl": "https://manipur.gov.in/",
+    "portalNameHi": "मणिपुर सरकार आधिकारिक पोर्टल"
+  },
+  {
+    "slug": "meghalaya",
+    "nameHi": "मेघालय",
+    "nameEn": "Meghalaya",
+    "type": "state",
+    "regionHi": "पूर्वोत्तर भारत",
+    "capitalHi": "शिलांग",
+    "officialPortalUrl": "https://meghalaya.gov.in/",
+    "portalNameHi": "मेघालय सरकार आधिकारिक पोर्टल"
+  },
+  {
+    "slug": "mizoram",
+    "nameHi": "मिज़ोरम",
+    "nameEn": "Mizoram",
+    "type": "state",
+    "regionHi": "पूर्वोत्तर भारत",
+    "capitalHi": "आइजोल",
+    "officialPortalUrl": "https://mizoram.gov.in/",
+    "portalNameHi": "मिज़ोरम सरकार आधिकारिक पोर्टल"
+  },
+  {
+    "slug": "nagaland",
+    "nameHi": "नागालैंड",
+    "nameEn": "Nagaland",
+    "type": "state",
+    "regionHi": "पूर्वोत्तर भारत",
+    "capitalHi": "कोहिमा",
+    "officialPortalUrl": "https://nagaland.gov.in/",
+    "portalNameHi": "नागालैंड सरकार आधिकारिक पोर्टल"
+  },
+  {
+    "slug": "sikkim",
+    "nameHi": "सिक्किम",
+    "nameEn": "Sikkim",
+    "type": "state",
+    "regionHi": "पूर्वोत्तर भारत",
+    "capitalHi": "गंगटोक",
+    "officialPortalUrl": "https://sikkim.gov.in/",
+    "portalNameHi": "सिक्किम सरकार आधिकारिक पोर्टल"
+  },
+  {
+    "slug": "tripura",
+    "nameHi": "त्रिपुरा",
+    "nameEn": "Tripura",
+    "type": "state",
+    "regionHi": "पूर्वोत्तर भारत",
+    "capitalHi": "अगरतला",
+    "officialPortalUrl": "https://tripura.gov.in/",
+    "portalNameHi": "त्रिपुरा सरकार आधिकारिक पोर्टल"
+  },
+  {
+    "slug": "delhi",
+    "nameHi": "दिल्ली (NCT)",
+    "nameEn": "Delhi",
+    "type": "ut",
+    "regionHi": "केंद्र शासित प्रदेश",
+    "capitalHi": "नई दिल्ली",
+    "officialPortalUrl": "https://delhi.gov.in/",
+    "portalNameHi": "दिल्ली सरकार ई-डिस्ट्रिक्ट व पोर्टल"
+  },
+  {
+    "slug": "jammu-and-kashmir",
+    "nameHi": "जम्मू और कश्मीर",
+    "nameEn": "Jammu and Kashmir",
+    "type": "ut",
+    "regionHi": "केंद्र शासित प्रदेश",
+    "capitalHi": "श्रीनगर / जम्मू",
+    "officialPortalUrl": "https://jk.gov.in/",
+    "portalNameHi": "जम्मू-कश्मीर प्रशासनिक पोर्टल"
+  },
+  {
+    "slug": "ladakh",
+    "nameHi": "लद्दाख",
+    "nameEn": "Ladakh",
+    "type": "ut",
+    "regionHi": "केंद्र शासित प्रदेश",
+    "capitalHi": "लेह",
+    "officialPortalUrl": "https://ladakh.gov.in/",
+    "portalNameHi": "लद्दाख प्रशासन आधिकारिक पोर्टल"
+  },
+  {
+    "slug": "chandigarh",
+    "nameHi": "चंडीगढ़",
+    "nameEn": "Chandigarh",
+    "type": "ut",
+    "regionHi": "केंद्र शासित प्रदेश",
+    "capitalHi": "चंडीगढ़",
+    "officialPortalUrl": "https://chandigarh.gov.in/",
+    "portalNameHi": "चंडीगढ़ प्रशासन आधिकारिक पोर्टल"
+  },
+  {
+    "slug": "puducherry",
+    "nameHi": "पुडुचेरी",
+    "nameEn": "Puducherry",
+    "type": "ut",
+    "regionHi": "केंद्र शासित प्रदेश",
+    "capitalHi": "पुडुचेरी",
+    "officialPortalUrl": "https://www.py.gov.in/",
+    "portalNameHi": "पुडुचेरी सरकार आधिकारिक पोर्टल"
+  },
+  {
+    "slug": "andaman-and-nicobar",
+    "nameHi": "अंडमान और निकोबार द्वीप समूह",
+    "nameEn": "Andaman and Nicobar Islands",
+    "type": "ut",
+    "regionHi": "केंद्र शासित प्रदेश",
+    "capitalHi": "श्री विजयपुरम (पोर्ट ब्लेयर)",
+    "officialPortalUrl": "https://www.andaman.gov.in/",
+    "portalNameHi": "अंडमान-निकोबार प्रशासन पोर्टल"
+  },
+  {
+    "slug": "dadra-nagar-haveli-daman-diu",
+    "nameHi": "दादरा-नगर हवेली और दमन-दीव",
+    "nameEn": "Dadra and Nagar Haveli and Daman and Diu",
+    "type": "ut",
+    "regionHi": "केंद्र शासित प्रदेश",
+    "capitalHi": "दमन",
+    "officialPortalUrl": "https://ddd.gov.in/",
+    "portalNameHi": "डीएनएच एवं दमन-दीव प्रशासन पोर्टल"
+  },
+  {
+    "slug": "lakshadweep",
+    "nameHi": "लक्षद्वीप",
+    "nameEn": "Lakshadweep",
+    "type": "ut",
+    "regionHi": "केंद्र शासित प्रदेश",
+    "capitalHi": "कवरत्ती",
+    "officialPortalUrl": "https://lakshadweep.gov.in/",
+    "portalNameHi": "लक्षद्वीप प्रशासन आधिकारिक पोर्टल"
+  }
+]

@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SchemeCard from '../../components/SchemeCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { loadStates, loadCategories, loadAllSchemes } from '../../lib/catalog.mjs';
+import { buildBreadcrumbJsonLd } from '../../lib/seo.mjs';
+
+const [states, categories, schemes] = await Promise.all([
+  loadStates(),
+  loadCategories(),
+  loadAllSchemes()
+]);
+
+const siteUrl = Astro.site?.toString() || 'https://yojanasetu.pages.dev';
+const stateNameMap = Object.fromEntries([
+  ['central', 'केंद्र सरकार'],
+  ...states.map((s) => [s.slug, s.nameHi])
+]);
+const categoryNameMap = Object.fromEntries(
+  categories.map((c) => [c.slug, c.shortNameHi])
+);
+
+const breadcrumbs = buildBreadcrumbJsonLd(
+  [
+    { name: 'होम', path: '/' },
+    { name: 'सभी सरकारी योजनाएं', path: '/yojana/' }
+  ],
+  siteUrl
+);
+---
+
+<BaseLayout
+  title="सभी सरकारी योजनाएं 2026 — केंद्र और राज्यों की पूरी सूची | योजनासेतु"
+  description="भारत सरकार और सभी राज्यों की प्रमुख सरकारी योजनाओं की संपूर्ण सूची। श्रेणी, राज्य और लाभार्थी के अनुसार खोजें और सीधे .gov.in पोर्टल से आवेदन करें।"
+  canonicalPath="/yojana/"
+  jsonLd={breadcrumbs}
+>
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-4">
+    <nav class="text-xs text-muted mb-3" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-saffron">होम</a> / <span class="text-indigo font-semibold">सभी योजनाएं</span>
+    </nav>
+
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-indigo">सभी सरकारी योजनाओं की संपूर्ण सूची</h1>
+        <p class="text-sm sm:text-base text-muted mt-1">
+          कुल {schemes.length} सत्यापित योजना गाइड — नाम, राज्य या श्रेणी चुनकर तुरंत छांटें।
+        </p>
+      </div>
+      <a href="/khoj/" class="shrink-0 px-4 py-2.5 rounded-xl bg-saffron text-white text-sm font-bold hover:bg-indigo transition">
+        पात्रता से योजना खोजें →
+      </a>
+    </div>
+
+    <!-- Live Filter Bar -->
+    <div class="editorial-card p-4 sm:p-5 mb-8 grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div>
+        <label for="dir-query" class="block text-xs font-bold text-indigo mb-1">खोजें (नाम या लाभ)</label>
+        <input
+          id="dir-query"
+          type="search"
+          placeholder="जैसे: किसान, आवास, पेंशन, सोलर..."
+          class="w-full rounded-xl border border-line bg-ivory px-3.5 py-2 text-sm focus:outline-none focus:border-saffron"
+        />
+      </div>
+      <div>
+        <label for="dir-state" class="block text-xs font-bold text-indigo mb-1">राज्य / क्षेत्र</label>
+        <select id="dir-state" class="w-full rounded-xl border border-line bg-ivory px-3.5 py-2 text-sm focus:outline-none focus:border-saffron">
+          <option value="all">सभी (केंद्र + सभी राज्य)</option>
+          <option value="central">केवल केंद्र सरकार</option>
+          {states.map((s) => (
+            <option value={s.slug}>{s.nameHi}</option>
+          ))}
+        </select>
+      </div>
+      <div>
+        <label for="dir-cat" class="block text-xs font-bold text-indigo mb-1">श्रेणी</label>
+        <select id="dir-cat" class="w-full rounded-xl border border-line bg-ivory px-3.5 py-2 text-sm focus:outline-none focus:border-saffron">
+          <option value="all">सभी श्रेणियाँ</option>
+          {categories.map((c) => (
+            <option value={c.slug}>{c.nameHi}</option>
+          ))}
+        </select>
+      </div>
+    </div>
+
+    <div id="dir-count" class="text-sm font-bold text-emerald mb-4">
+      {schemes.length} योजनाएं दिखाई जा रही हैं
+    </div>
+
+    <AdSlot slotId="directory-top-slot" format="horizontal" />
+
+    <div id="dir-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {schemes.map((scheme) => (
+        <div
+          class="scheme-grid-item"
+          data-state={scheme.stateSlug}
+          data-cat={scheme.category}
+          data-search={`${scheme.titleHi} ${scheme.shortTitleHi} ${scheme.summaryHi} ${scheme.benefitHighlightHi} ${scheme.slug}`.toLowerCase()}
+        >
+          <SchemeCard
+            scheme={scheme}
+            stateName={stateNameMap[scheme.stateSlug] || 'भारत'}
+            categoryName={categoryNameMap[scheme.category] || 'योजना'}
+          />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const qEl = document.getElementById('dir-query');
+      const sEl = document.getElementById('dir-state');
+      const cEl = document.getElementById('dir-cat');
+      const countEl = document.getElementById('dir-count');
+      const items = Array.from(document.querySelectorAll('.scheme-grid-item'));
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('q') && qEl) qEl.value = params.get('q');
+        if (params.get('state') && sEl) sEl.value = params.get('state');
+        if (params.get('cat') && cEl) cEl.value = params.get('cat');
+      } catch {}
+
+      function applyFilters() {
+        const q = (qEl?.value || '').trim().toLowerCase();
+        const st = sEl?.value || 'all';
+        const cat = cEl?.value || 'all';
+        let visible = 0;
+
+        items.forEach((el) => {
+          const itemState = el.getAttribute('data-state') || '';
+          const itemCat = el.getAttribute('data-cat') || '';
+          const itemText = el.getAttribute('data-search') || '';
+
+          const okState = st === 'all' || itemState === st;
+          const okCat = cat === 'all' || itemCat === cat;
+          const okQuery = !q || itemText.includes(q);
+
+          const show = okState && okCat && okQuery;
+          el.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+
+        if (countEl) {
+          countEl.textContent = visible
+            ? `${visible} योजनाएं दिखाई जा रही हैं`
+            : 'कोई मिलान नहीं मिला — कृपया खोज शब्द या राज्य बदलकर देखें।';
+        }
+      }
+
+      [qEl, sEl, cEl].forEach((el) => {
+        if (!el) return;
+        el.addEventListener('input', applyFilters);
+        el.addEventListener('change', applyFilters);
+      });
+
+      applyFilters();
+    })();
+  </script>
+</BaseLayout>

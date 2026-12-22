@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans Devanagari", "Hind", system-ui, -apple-system, sans-serif;
+  --font-display: "Tiro Devanagari Hindi", "Noto Sans Devanagari", Georgia, serif;
+  --color-ivory: #FAF8F4;
+  --color-paper: #FFFFFF;
+  --color-parchment: #F2EDE2;
+  --color-indigo: #14213D;
+  --color-indigo-soft: #1F325C;
+  --color-saffron: #D95D14;
+  --color-saffron-soft: #FFF1E6;
+  --color-emerald: #157F56;
+  --color-emerald-soft: #E8F6F0;
+  --color-ink: #1C2331;
+  --color-muted: #525E70;
+  --color-line: #E4DEC9;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+
+  html[data-font-scale="large"] {
+    font-size: 18px;
+  }
+
+  html[data-font-scale="xlarge"] {
+    font-size: 20px;
+  }
+
+  body {
+    min-height: 100vh;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+}
+
+.editorial-card {
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  box-shadow: 0 2px 10px -2px rgba(20, 33, 61, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.editorial-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -6px rgba(20, 33, 61, 0.11);
+  border-color: #CFC6AA;
+}
+
+.trust-pill {
+  background: var(--color-emerald-soft);
+  color: var(--color-emerald);
+  border: 1px solid rgba(21, 127, 86, 0.2);
+}
+
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 42s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildBreadcrumbJsonLd } from '../lib/seo.mjs';
+
+const siteUrl = Astro.site?.toString() || 'https://yojanasetu.pages.dev';
+const breadcrumbs = buildBreadcrumbJsonLd(
+  [
+    { name: 'होम', path: '/' },
+    { name: 'अस्वीकरण (Disclaimer)', path: '/disclaimer/' }
+  ],
+  siteUrl
+);
+---
+
+<BaseLayout
+  title="अस्वीकरण (Disclaimer) | योजनासेतु"
+  description="योजनासेतु पोर्टल का महत्वपूर्ण अस्वीकरण — यह कोई आधिकारिक सरकारी वेबसाइट नहीं है।"
+  canonicalPath="/disclaimer/"
+  jsonLd={breadcrumbs}
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+    <h1 class="text-3xl font-extrabold text-indigo">अस्वीकरण (Disclaimer)</h1>
+    <div class="editorial-card p-6 sm:p-8 bg-paper space-y-4 text-sm sm:text-base text-ink/90 leading-relaxed">
+      <div class="p-4 rounded-xl bg-saffron-soft border border-saffron/30 font-semibold text-indigo">
+        योजनासेतु (YojanaSetu) भारत सरकार या किसी भी राज्य सरकार का आधिकारिक पोर्टल नहीं है और न ही हमारा किसी सरकारी विभाग या मंत्रालय से कोई संबंध है।
+      </div>
+
+      <p>
+        इस वेबसाइट पर प्रकाशित सभी योजना विवरण, लाभ, पात्रता, दस्तावेज़ और आवेदन प्रक्रिया केवल जन-जागरूकता व शैक्षिक सहायता के उद्देश्य से आधिकारिक सरकारी प्रेस विज्ञप्तियों (PIB) और सरकारी पोर्टल्स से संकलित किए जाते हैं।
+      </p>
+
+      <h2 class="text-lg font-bold text-indigo pt-2">आवेदन से पहले अनिवार्य जांच</h2>
+      <p>
+        सरकारी योजनाओं के नियम, अंतिम तिथियां, बजट और सहायता राशि समय-समय पर सरकार द्वारा संशोधित होती रहती हैं। इसलिए किसी भी योजना के लिए आवेदन करने या कोई निर्णय लेने से पहले संबंधित योजना की आधिकारिक <code>.gov.in</code> / <code>.nic.in</code> वेबसाइट (जिसका लिंक हर लेख में दिया गया है) पर स्वयं पुष्टि अवश्य करें।
+      </p>
+
+      <h2 class="text-lg font-bold text-indigo pt-2">धोखाधड़ी से सावधान</h2>
+      <p>
+        योजनासेतु किसी भी व्यक्ति से पंजीकरण, फॉर्म भरने या लाभ दिलवाने के नाम पर कोई शुल्क नहीं लेता। किसी भी संदिग्ध कॉल, लिंक या अनधिकृत व्यक्ति से अपनी बैंकिंग जानकारी साझा न करें।
+      </p>
+    </div>
+  </article>
+</BaseLayout>

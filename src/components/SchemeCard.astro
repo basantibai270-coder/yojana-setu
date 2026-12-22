@@ -1,0 +1,82 @@
+---
+import { formatHindiDate } from '../lib/seo.mjs';
+
+interface Props {
+  scheme: {
+    slug: string;
+    titleHi: string;
+    shortTitleHi: string;
+    summaryHi: string;
+    category: string;
+    stateSlug: string;
+    benefitHighlightHi: string;
+    updatedAt: string;
+    officialUrl: string;
+    image: string;
+  };
+  stateName?: string;
+  categoryName?: string;
+}
+
+const { scheme, stateName = 'केंद्र सरकार', categoryName = 'सरकारी योजना' } = Astro.props;
+const domain = new URL(scheme.officialUrl).hostname.replace(/^www\./, '');
+---
+
+<article class="editorial-card overflow-hidden flex flex-col h-full">
+  <a href={`/yojana/${scheme.slug}/`} class="block relative aspect-video overflow-hidden bg-parchment group">
+    <img
+      src={scheme.image}
+      alt={scheme.shortTitleHi}
+      width="640"
+      height="360"
+      loading="lazy"
+      class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300"
+    />
+    <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+      <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo/90 text-white backdrop-blur-xs">
+        {stateName}
+      </span>
+      <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-paper/95 text-indigo border border-line">
+        {categoryName}
+      </span>
+    </div>
+  </a>
+
+  <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+    <div class="space-y-2.5">
+      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-saffron-soft text-saffron text-xs font-bold">
+        <span>लाभ:</span>
+        <span>{scheme.benefitHighlightHi}</span>
+      </div>
+
+      <h3 class="text-lg font-bold text-indigo leading-snug">
+        <a href={`/yojana/${scheme.slug}/`} class="hover:text-saffron transition">
+          {scheme.titleHi}
+        </a>
+      </h3>
+
+      <p class="text-sm text-muted line-clamp-3 leading-relaxed">
+        {scheme.summaryHi}
+      </p>
+    </div>
+
+    <div class="pt-3 border-t border-line flex items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-1.5 text-emerald font-semibold truncate">
+        <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.707-9.293a1 1 0 0 0-1.414-1.414L9 10.586 7.707 9.293a1 1 0 0 0-1.414 1.414l2 2a1 1 0 0 0 1.414 0l4-4Z" clip-rule="evenodd" />
+        </svg>
+        <span class="truncate" title={domain}>{domain}</span>
+      </div>
+      <div class="text-muted shrink-0">
+        {formatHindiDate(scheme.updatedAt)}
+      </div>
+    </div>
+
+    <a
+      href={`/yojana/${scheme.slug}/`}
+      class="inline-flex items-center justify-center w-full py-2.5 px-4 rounded-xl bg-parchment hover:bg-indigo hover:text-white text-indigo text-sm font-bold transition"
+    >
+      पूरी जानकारी व आवेदन विधि →
+    </a>
+  </div>
+</article>

@@ -1,0 +1,381 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SchemeCard from '../../components/SchemeCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { loadStates, loadCategories, loadAllSchemes } from '../../lib/catalog.mjs';
+import { buildSchemeJsonLd, buildBreadcrumbJsonLd, formatHindiDate } from '../../lib/seo.mjs';
+
+export async function getStaticPaths() {
+  const [states, categories, schemes] = await Promise.all([
+    loadStates(),
+    loadCategories(),
+    loadAllSchemes()
+  ]);
+
+  const stateMap = Object.fromEntries(states.map((s) => [s.slug, s]));
+  const categoryMap = Object.fromEntries(categories.map((c) => [c.slug, c]));
+
+  return schemes.map((scheme) => ({
+    params: { slug: scheme.slug },
+    props: {
+      scheme,
+      stateObj: stateMap[scheme.stateSlug] || null,
+      categoryObj: categoryMap[scheme.category] || null,
+      allSchemes: schemes,
+      stateMap,
+      categoryMap
+    }
+  }));
+}
+
+const { scheme, stateObj, categoryObj, allSchemes, stateMap, categoryMap } = Astro.props;
+const siteUrl = Astro.site?.toString() || 'https://yojanasetu.pages.dev';
+const stateLabel = stateObj ? stateObj.nameHi : 'केंद्र सरकार (पूरे भारत)';
+const officialDomain = new URL(scheme.officialUrl).hostname.replace(/^www\./, '');
+
+const relatedSchemes = allSchemes
+  .filter(
+    (item) =>
+      item.slug !== scheme.slug &&
+      (item.category === scheme.category || item.stateSlug === scheme.stateSlug)
+  )
+  .slice(0, 3);
+
+const breadcrumbs = buildBreadcrumbJsonLd(
+  [
+    { name: 'होम', path: '/' },
+    { name: 'सभी योजनाएं', path: '/yojana/' },
+    { name: scheme.shortTitleHi, path: `/yojana/${scheme.slug}/` }
+  ],
+  siteUrl
+);
+
+const schemeJsonLd = [buildSchemeJsonLd(scheme, siteUrl), breadcrumbs];
+---
+
+<BaseLayout
+  title={`${scheme.titleHi} — पात्रता, दस्तावेज़ और आवेदन प्रक्रिया | योजनासेतु`}
+  description={scheme.summaryHi}
+  canonicalPath={`/yojana/${scheme.slug}/`}
+  ogImage={scheme.image}
+  ogType="article"
+  jsonLd={schemeJsonLd}
+>
+  <article class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-12">
+    <!-- Breadcrumbs -->
+    <nav class="text-xs sm:text-sm text-muted mb-4 flex flex-wrap items-center gap-1.5" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-saffron">होम</a>
+      <span>/</span>
+      <a href="/yojana/" class="hover:text-saffron">सभी योजनाएं</a>
+      {stateObj ? (
+        <>
+          <span>/</span>
+          <a href={`/rajya/${stateObj.slug}/`} class="hover:text-saffron">{stateObj.nameHi}</a>
+        </>
+      ) : (
+        categoryObj && (
+          <>
+            <span>/</span>
+            <a href={`/shreni/${categoryObj.slug}/`} class="hover:text-saffron">{categoryObj.shortNameHi}</a>
+          </>
+        )
+      )}
+      <span>/</span>
+      <span class="text-indigo font-semibold">{scheme.shortTitleHi}</span>
+    </nav>
+
+    <!-- Title & Quick Badges -->
+    <header class="space-y-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="px-3 py-1 rounded-full bg-indigo text-white text-xs font-bold">{stateLabel}</span>
+        {categoryObj && (
+          <a href={`/shreni/${categoryObj.slug}/`} class="px-3 py-1 rounded-full bg-saffron-soft text-saffron text-xs font-bold hover:underline">
+            {categoryObj.nameHi}
+          </a>
+        )}
+        <span class="px-3 py-1 rounded-full trust-pill text-xs font-bold">
+          सत्यापित तिथि: {formatHindiDate(scheme.lastVerifiedAt)}
+        </span>
+      </div>
+
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-indigo leading-tight">
+        {scheme.titleHi}
+      </h1>
+
+      <p class="text-base sm:text-lg text-muted leading-relaxed">
+        {scheme.summaryHi}
+      </p>
+    </header>
+
+    <!-- Hero Image + Summary Card -->
+    <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div class="lg:col-span-7 rounded-2xl overflow-hidden border border-line bg-parchment">
+        <img
+          src={scheme.image}
+          alt={scheme.titleHi}
+          width="1280"
+          height="720"
+          class="w-full h-full object-cover"
+        />
+      </div>
+
+      <div class="lg:col-span-5 editorial-card p-5 flex flex-col justify-between gap-4 bg-paper">
+        <div class="space-y-3 text-sm">
+          <h2 class="font-extrabold text-indigo text-base border-b border-line pb-2">
+            एक नज़र में योजना (Quick Summary)
+          </h2>
+          <div>
+            <div class="text-xs text-muted">मुख्य लाभ</div>
+            <div class="font-bold text-saffron text-base">{scheme.benefitHighlightHi}</div>
+          </div>
+          <div>
+            <div class="text-xs text-muted">मंत्रालय / विभाग</div>
+            <div class="font-semibold text-indigo">{scheme.sourceNameHi}</div>
+          </div>
+          <div>
+            <div class="text-xs text-muted">आधिकारिक पोर्टल</div>
+            <div class="font-semibold text-emerald">{officialDomain}</div>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <a
+            href={scheme.officialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-saffron hover:bg-indigo text-white font-bold text-sm shadow-sm transition"
+          >
+            <span>आधिकारिक वेबसाइट पर जाएं</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <div class="grid grid-cols-2 gap-2">
+            <a
+              id="whatsapp-share-btn"
+              href={`https://wa.me/?text=${encodeURIComponent(`${scheme.titleHi} — पूरी जानकारी व आवेदन प्रक्रिया: ${siteUrl}/yojana/${scheme.slug}/`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-emerald-soft text-emerald text-xs font-bold hover:bg-emerald hover:text-white transition"
+            >
+              WhatsApp शेयर करें
+            </a>
+            <button
+              type="button"
+              id="copy-link-btn"
+              class="py-2 px-3 rounded-xl border border-line bg-ivory text-indigo text-xs font-bold hover:bg-parchment transition cursor-pointer"
+            >
+              लिंक कॉपी करें
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <AdSlot slotId="scheme-top-slot" format="horizontal" />
+
+    <!-- Main Detailed Sections -->
+    <div class="mt-10 space-y-8">
+      <!-- 1. Overview -->
+      <section class="editorial-card p-6 bg-paper">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-indigo mb-3">1. योजना क्या है? (सरल शब्दों में)</h2>
+        <p class="text-base text-ink/90 leading-relaxed">{scheme.overviewHi}</p>
+      </section>
+
+      <!-- 2. Benefits Table -->
+      <section class="editorial-card p-6 bg-paper">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-indigo mb-4">2. मुख्य लाभ और वित्तीय सहायता विवरण</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm sm:text-base">
+            <tbody>
+              {scheme.benefitsTable.map((row) => (
+                <tr class="border-b border-line last:border-b-0">
+                  <th class="py-3 pr-4 font-bold text-indigo w-2/5 align-top">{row.labelHi}</th>
+                  <td class="py-3 text-ink font-medium">{row.valueHi}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. Eligibility & Non-Eligibility -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="editorial-card p-6 bg-emerald-soft/45 border-emerald/25">
+          <h2 class="text-lg sm:text-xl font-extrabold text-emerald mb-3">3. कौन आवेदन कर सकता है? (पात्रता)</h2>
+          <ul class="space-y-2.5 text-sm sm:text-base text-ink">
+            {scheme.eligibilityHi.map((item) => (
+              <li class="flex items-start gap-2">
+                <span class="text-emerald font-bold mt-0.5">✓</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="editorial-card p-6 bg-saffron-soft/45 border-saffron/25">
+          <h2 class="text-lg sm:text-xl font-extrabold text-saffron mb-3">किन्हें लाभ नहीं मिलेगा? (अपवाद)</h2>
+          <ul class="space-y-2.5 text-sm sm:text-base text-ink">
+            {scheme.notEligibleHi.map((item) => (
+              <li class="flex items-start gap-2">
+                <span class="text-saffron font-bold mt-0.5">✕</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. Interactive Documents Checklist -->
+      <section class="editorial-card p-6 bg-paper" id="doc-checklist" data-scheme-slug={scheme.slug}>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-indigo">4. ज़रूरी कागज़ात की चेकलिस्ट</h2>
+            <p class="text-xs sm:text-sm text-muted mt-0.5">
+              आवेदन करने से पहले जो दस्तावेज आपके पास तैयार हैं उन पर टिक (✓) लगा लें।
+            </p>
+          </div>
+          <span id="doc-progress" class="text-xs font-bold px-3 py-1 rounded-full bg-parchment text-indigo">
+            0 / {scheme.documentsHi.length} तैयार
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {scheme.documentsHi.map((doc, idx) => (
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-line bg-ivory hover:border-saffron cursor-pointer transition">
+              <input
+                type="checkbox"
+                data-doc-idx={idx}
+                class="doc-checkbox w-5 h-5 rounded accent-emerald-600 cursor-pointer shrink-0"
+              />
+              <span class="text-sm sm:text-base font-medium text-ink">{doc}</span>
+            </label>
+          ))}
+        </div>
+      </section>
+
+      <AdSlot slotId="scheme-mid-slot" format="auto" />
+
+      <!-- 5. Step-by-Step Apply Process -->
+      <section class="editorial-card p-6 bg-paper">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-indigo mb-4">5. आवेदन कैसे करें? (Step-by-Step)</h2>
+        <ol class="space-y-4">
+          {scheme.applyStepsHi.map((step, idx) => (
+            <li class="flex items-start gap-3.5">
+              <span class="w-8 h-8 rounded-full bg-indigo text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">
+                {idx + 1}
+              </span>
+              <p class="text-sm sm:text-base text-ink/90 leading-relaxed pt-1">{step}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div class="mt-6 pt-5 border-t border-line flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="text-xs sm:text-sm text-muted">
+            आधिकारिक स्रोत: <strong class="text-indigo">{scheme.sourceNameHi}</strong>
+          </div>
+          <a
+            href={scheme.officialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-2.5 rounded-xl bg-emerald hover:bg-indigo text-white font-bold text-sm transition"
+          >
+            आधिकारिक पोर्टल खोलें ({officialDomain}) ↗
+          </a>
+        </div>
+      </section>
+
+      <!-- 6. FAQs -->
+      <section class="editorial-card p-6 bg-paper">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-indigo mb-4">6. अक्सर पूछे जाने वाले सवाल (FAQs)</h2>
+        <div class="space-y-3">
+          {scheme.faqs.map((faq, idx) => (
+            <details class="rounded-xl border border-line bg-ivory/70 p-4 group" open={idx === 0}>
+              <summary class="font-bold text-indigo cursor-pointer list-none flex items-center justify-between gap-3">
+                <span>{faq.q}</span>
+                <span class="text-saffron font-bold group-open:rotate-45 transition">+</span>
+              </summary>
+              <p class="mt-2.5 text-sm sm:text-base text-ink/85 leading-relaxed border-t border-line pt-2.5">
+                {faq.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <!-- Independent Trust Disclaimer -->
+      <section class="rounded-2xl border border-line bg-parchment p-5 text-xs sm:text-sm text-ink/80 leading-relaxed">
+        <strong>सत्यता व अस्वीकरण (Disclaimer):</strong> योजनासेतु एक स्वतंत्र नागरिक सूचना पोर्टल है। यह किसी सरकारी मंत्रालय या विभाग से संबद्ध नहीं है। सभी योजना विवरण आधिकारिक स्रोतों से सत्यापित कर सरल हिंदी में दिए गए हैं; अंतिम आवेदन, तिथियां और नियम हमेशा <a href={scheme.officialUrl} target="_blank" rel="noopener noreferrer" class="text-saffron font-bold underline">{officialDomain}</a> से जांचें।
+      </section>
+    </div>
+
+    <!-- Related Schemes -->
+    {relatedSchemes.length > 0 && (
+      <section class="mt-14">
+        <h2 class="text-2xl font-extrabold text-indigo mb-5">इससे जुड़ी अन्य उपयोगी योजनाएं</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {relatedSchemes.map((rel) => (
+            <SchemeCard
+              scheme={rel}
+              stateName={stateMap[rel.stateSlug]?.nameHi || 'केंद्र सरकार'}
+              categoryName={categoryMap[rel.category]?.shortNameHi || 'योजना'}
+            />
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+
+  <script is:inline>
+    (function () {
+      const container = document.getElementById('doc-checklist');
+      const progressEl = document.getElementById('doc-progress');
+      const checkboxes = Array.from(document.querySelectorAll('.doc-checkbox'));
+      if (container && checkboxes.length) {
+        const slug = container.getAttribute('data-scheme-slug') || 'scheme';
+        const storageKey = `ys_docs_${slug}`;
+
+        let saved = [];
+        try {
+          saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+        } catch {}
+
+        function updateProgress() {
+          const checkedCount = checkboxes.filter((cb) => cb.checked).length;
+          if (progressEl) {
+            progressEl.textContent = `${checkedCount} / ${checkboxes.length} तैयार`;
+          }
+        }
+
+        checkboxes.forEach((cb) => {
+          const idx = Number(cb.getAttribute('data-doc-idx'));
+          if (Array.isArray(saved) && saved.includes(idx)) cb.checked = true;
+          cb.addEventListener('change', () => {
+            const active = checkboxes
+              .filter((c) => c.checked)
+              .map((c) => Number(c.getAttribute('data-doc-idx')));
+            try {
+              localStorage.setItem(storageKey, JSON.stringify(active));
+            } catch {}
+            updateProgress();
+          });
+        });
+        updateProgress();
+      }
+
+      const copyBtn = document.getElementById('copy-link-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(window.location.href);
+            copyBtn.textContent = 'लिंक कॉपी हो गया ✓';
+            setTimeout(() => {
+              copyBtn.textContent = 'लिंक कॉपी करें';
+            }, 2200);
+          } catch {
+            copyBtn.textContent = window.location.href;
+          }
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

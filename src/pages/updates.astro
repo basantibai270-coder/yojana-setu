@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TrustBanner from '../components/TrustBanner.astro';
+import { loadStates, loadUpdates } from '../lib/catalog.mjs';
+import { buildBreadcrumbJsonLd, formatHindiDate } from '../lib/seo.mjs';
+
+const [states, updates] = await Promise.all([loadStates(), loadUpdates()]);
+const siteUrl = Astro.site?.toString() || 'https://yojanasetu.pages.dev';
+const stateNameMap = Object.fromEntries([
+  ['central', 'केंद्र सरकार'],
+  ...states.map((s) => [s.slug, s.nameHi])
+]);
+
+const breadcrumbs = buildBreadcrumbJsonLd(
+  [
+    { name: 'होम', path: '/' },
+    { name: 'ताज़ा सरकारी अपडेट', path: '/updates/' }
+  ],
+  siteUrl
+);
+---
+
+<BaseLayout
+  title="ताज़ा सरकारी योजना अपडेट 2026 — दैनिक बुलेटिन | योजनासेतु"
+  description="आधिकारिक PIB, MyScheme और सरकारी पोर्टल्स से सत्यापित ताज़ा सरकारी योजना सूचनाएं, किस्त अपडेट और नई घोषणाएं।"
+  canonicalPath="/updates/"
+  jsonLd={breadcrumbs}
+>
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-8">
+    <nav class="text-xs text-muted mb-3" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-saffron">होम</a> / <span class="text-indigo font-semibold">ताज़ा अपडेट</span>
+    </nav>
+
+    <div class="mb-8">
+      <span class="px-3 py-1 rounded-full trust-pill text-xs font-bold">स्वचालित दैनिक सत्यापित फ़ीड</span>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-indigo mt-2">
+        ताज़ा सरकारी योजना अपडेट और घोषणाएं
+      </h1>
+      <p class="text-sm sm:text-base text-muted mt-1">
+        यहाँ केवल सत्यापित .gov.in / .nic.in स्रोतों से आने वाले मुख्य सरकारी योजना समाचार और किस्त/आवेदन सूचनाएं दिखती हैं।
+      </p>
+    </div>
+
+    <div class="space-y-4">
+      {updates.map((upd) => (
+        <article class="editorial-card p-5 sm:p-6 bg-paper flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo text-white font-bold">
+                {stateNameMap[upd.stateSlug] || 'भारत'}
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-soft text-emerald font-bold">
+                स्रोत: {upd.sourceDomain}
+              </span>
+            </div>
+            <time datetime={upd.publishedAt} class="text-muted font-semibold">
+              {formatHindiDate(upd.publishedAt)}
+            </time>
+          </div>
+
+          <h2 class="text-lg sm:text-xl font-extrabold text-indigo leading-snug">
+            {upd.titleHi}
+          </h2>
+
+          <p class="text-sm sm:text-base text-ink/85 leading-relaxed">
+            {upd.summaryHi}
+          </p>
+
+          <div class="pt-3 border-t border-line flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm font-bold">
+            {upd.schemeSlug ? (
+              <a href={`/yojana/${upd.schemeSlug}/`} class="text-saffron hover:underline">
+                संबंधित योजना गाइड (पात्रता व दस्तावेज़) देखें →
+              </a>
+            ) : (
+              <a href="/yojana/" class="text-saffron hover:underline">अन्य योजनाएं देखें →</a>
+            )}
+            <a
+              href={upd.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-emerald hover:underline"
+            >
+              मूल सरकारी सूचना पढ़ें ({upd.sourceDomain}) ↗
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <TrustBanner />
+</BaseLayout>

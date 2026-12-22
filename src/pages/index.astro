@@ -1,0 +1,298 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SchemeCard from '../components/SchemeCard.astro';
+import EligibilityFinder from '../components/EligibilityFinder.astro';
+import TrustBanner from '../components/TrustBanner.astro';
+import AdSlot from '../components/AdSlot.astro';
+import {
+  loadStates,
+  loadCategories,
+  loadAllSchemes,
+  loadUpdates
+} from '../lib/catalog.mjs';
+import { buildWebsiteJsonLd, formatHindiDate } from '../lib/seo.mjs';
+
+const [states, categories, schemes, updates] = await Promise.all([
+  loadStates(),
+  loadCategories(),
+  loadAllSchemes(),
+  loadUpdates()
+]);
+
+const siteUrl = Astro.site?.toString() || 'https://yojanasetu.pages.dev';
+const stateNameMap = Object.fromEntries([
+  ['central', 'केंद्र सरकार'],
+  ...states.map((s) => [s.slug, s.nameHi])
+]);
+const categoryNameMap = Object.fromEntries(
+  categories.map((c) => [c.slug, c.shortNameHi])
+);
+
+const featuredSchemes = schemes.filter((s) => s.featured).slice(0, 6);
+const latestUpdates = updates.slice(0, 6);
+const quickStates = states.slice(0, 12);
+
+const categoryCounts = Object.fromEntries(
+  categories.map((c) => [c.slug, schemes.filter((s) => s.category === c.slug).length])
+);
+---
+
+<BaseLayout
+  title="योजनासेतु (YojanaSetu) — केंद्र और सभी 28 राज्यों की सरकारी योजनाओं की सरल हिंदी जानकारी"
+  description="पीएम किसान, आयुष्मान भारत, पीएम आवास, लाडली बहना, छात्रवृत्ति और भारत के सभी 28 राज्यों व 8 केंद्र शासित प्रदेशों की ताज़ा सरकारी योजनाओं की पात्रता, दस्तावेज और आधिकारिक आवेदन लिंक।"
+  canonicalPath="/"
+  ogImage="/images/og-default.jpg"
+  jsonLd={buildWebsiteJsonLd(siteUrl)}
+>
+  <!-- Breaking Updates Ticker -->
+  <div class="bg-parchment border-b border-line overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-3">
+      <span class="shrink-0 px-2.5 py-0.5 rounded-md bg-saffron text-white text-xs font-extrabold tracking-wide">
+        ताज़ा अपडेट
+      </span>
+      <div class="overflow-hidden flex-1">
+        <div class="ticker-track gap-8 text-xs sm:text-sm font-medium text-indigo">
+          {[...latestUpdates, ...latestUpdates].map((upd) => (
+            <a
+              href={upd.schemeSlug ? `/yojana/${upd.schemeSlug}/` : '/updates/'}
+              class="inline-flex items-center gap-2 hover:text-saffron transition whitespace-nowrap"
+            >
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald" aria-hidden="true"></span>
+              <span>{upd.titleHi}</span>
+              <span class="text-xs text-muted">({upd.sourceDomain})</span>
+            </a>
+          ))}
+        </div>
+      </div>
+      <a href="/updates/" class="shrink-0 text-xs font-bold text-saffron hover:underline hidden sm:inline">
+        सभी देखें →
+      </a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden border-b border-line bg-gradient-to-b from-paper to-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-6 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full trust-pill text-xs font-bold">
+          <span>भारत के सभी 28 राज्य व 8 UT शामिल</span>
+          <span>•</span>
+          <span>100% .gov.in लिंक</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-indigo leading-tight">
+          सही सरकारी योजना की <span class="text-saffron">सच्ची और सरल</span> जानकारी, अब एक जगह
+        </h1>
+
+        <p class="text-base sm:text-lg text-muted leading-relaxed">
+          किसान, महिला, छात्र, बुजुर्ग या छोटे व्यापारी — अपनी पात्रता जांचें, ज़रूरी कागज़ात की लिस्ट देखें और सीधे आधिकारिक सरकारी वेबसाइट से आवेदन करें।
+        </p>
+
+        <!-- Quick Hero Search -->
+        <form action="/yojana/" method="get" class="flex flex-col sm:flex-row gap-2.5 max-w-xl">
+          <label for="hero-search" class="sr-only">योजना खोजें</label>
+          <input
+            id="hero-search"
+            name="q"
+            type="search"
+            placeholder="योजना का नाम लिखें (जैसे: पीएम किसान, आवास, छात्रवृत्ति)..."
+            class="flex-1 rounded-xl border border-line bg-paper px-4 py-3 text-sm sm:text-base shadow-xs focus:outline-none focus:border-saffron"
+          />
+          <button
+            type="submit"
+            class="px-6 py-3 rounded-xl bg-saffron hover:bg-indigo text-white font-bold text-sm sm:text-base shadow-sm transition cursor-pointer"
+          >
+            योजना खोजें
+          </button>
+        </form>
+
+        <!-- Quick Action Pills -->
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <span class="text-xs font-bold text-muted">लोकप्रिय:</span>
+          <a href="/yojana/pm-kisan-samman-nidhi/" class="px-3 py-1 rounded-full bg-parchment hover:bg-saffron-soft text-xs font-semibold text-indigo transition">पीएम किसान ₹6,000</a>
+          <a href="/yojana/ayushman-bharat-pmjay/" class="px-3 py-1 rounded-full bg-parchment hover:bg-saffron-soft text-xs font-semibold text-indigo transition">आयुष्मान ₹5 लाख</a>
+          <a href="/yojana/pm-surya-ghar-muft-bijli/" class="px-3 py-1 rounded-full bg-parchment hover:bg-saffron-soft text-xs font-semibold text-indigo transition">सूर्य घर सोलर</a>
+          <a href="/yojana/pm-awas-yojana-gramin/" class="px-3 py-1 rounded-full bg-parchment hover:bg-saffron-soft text-xs font-semibold text-indigo transition">पीएम आवास</a>
+        </div>
+
+        <!-- Mini Stats -->
+        <div class="grid grid-cols-3 gap-3 pt-3 border-t border-line max-w-lg">
+          <div>
+            <div class="text-xl sm:text-2xl font-extrabold text-indigo">{schemes.length}+</div>
+            <div class="text-xs text-muted">सत्यापित योजना गाइड</div>
+          </div>
+          <div>
+            <div class="text-xl sm:text-2xl font-extrabold text-saffron">36</div>
+            <div class="text-xs text-muted">सभी राज्य व UT कवर</div>
+          </div>
+          <div>
+            <div class="text-xl sm:text-2xl font-extrabold text-emerald">रोज़ाना</div>
+            <div class="text-xs text-muted">ऑटोमैटिक सरकारी अपडेट</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="rounded-2xl overflow-hidden border border-line shadow-lg bg-ivory">
+          <img
+            src="/images/hero-yojana-setu.jpg"
+            alt="योजनासेतु — किसान, छात्र, महिला उद्यमी और वरिष्ठ नागरिकों के लिए सरल सरकारी योजना पोर्टल"
+            width="1280"
+            height="720"
+            class="w-full h-auto object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Smart Eligibility Finder -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 mt-10">
+    <EligibilityFinder states={states} categories={categories} schemes={schemes} compact={true} />
+  </section>
+
+  <!-- Categories Visual Grid (with generated images!) -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 mt-14">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-saffron">श्रेणी के अनुसार चुनें</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-indigo mt-0.5">किस तरह की योजना चाहिए?</h2>
+      </div>
+      <a href="/yojana/" class="text-sm font-bold text-saffron hover:underline">सभी {schemes.length} योजनाएं देखें →</a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      {categories.map((cat) => (
+        <a href={`/shreni/${cat.slug}/`} class="editorial-card overflow-hidden flex flex-col group">
+          <div class="aspect-video bg-parchment overflow-hidden">
+            <img
+              src={cat.image}
+              alt={cat.nameHi}
+              width="640"
+              height="360"
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+            />
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-bold text-base text-indigo group-hover:text-saffron transition">{cat.nameHi}</h3>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-parchment text-indigo">
+                  {categoryCounts[cat.slug] || 0}
+                </span>
+              </div>
+              <p class="text-xs text-muted mt-1.5 leading-relaxed">{cat.descriptionHi}</p>
+            </div>
+            <span class="text-xs font-bold text-emerald mt-1">इस श्रेणी की योजनाएं →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <AdSlot slotId="home-mid-slot" format="horizontal" />
+
+  <!-- Featured Flagship Schemes -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 mt-14">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald">सबसे ज्यादा खोजी जाने वाली</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-indigo mt-0.5">प्रमुख लोकप्रिय सरकारी योजनाएं</h2>
+      </div>
+      <a href="/yojana/" class="text-sm font-bold text-saffron hover:underline">पूरा डायरेक्टरी देखें →</a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {featuredSchemes.map((scheme) => (
+        <SchemeCard
+          scheme={scheme}
+          stateName={stateNameMap[scheme.stateSlug] || 'भारत'}
+          categoryName={categoryNameMap[scheme.category] || 'योजना'}
+        />
+      ))}
+    </div>
+  </section>
+
+  <!-- Latest Daily Updates Feed -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 mt-14">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-saffron">दैनिक आधिकारिक बुलेटिन</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-indigo mt-0.5">आज और हाल के ताज़ा सरकारी अपडेट</h2>
+      </div>
+      <a href="/updates/" class="text-sm font-bold text-saffron hover:underline">सभी अपडेट पढ़ें →</a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {latestUpdates.map((upd) => (
+        <article class="editorial-card p-5 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs mb-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-soft text-emerald font-bold">
+                {upd.sourceDomain}
+              </span>
+              <span class="text-muted">{formatHindiDate(upd.publishedAt)}</span>
+            </div>
+            <h3 class="font-bold text-base text-indigo leading-snug">{upd.titleHi}</h3>
+            <p class="text-sm text-muted mt-2 leading-relaxed">{upd.summaryHi}</p>
+          </div>
+          <div class="pt-3 border-t border-line flex items-center justify-between text-xs font-bold">
+            {upd.schemeSlug ? (
+              <a href={`/yojana/${upd.schemeSlug}/`} class="text-saffron hover:underline">
+                पूरी योजना गाइड पढ़ें →
+              </a>
+            ) : (
+              <a href="/updates/" class="text-saffron hover:underline">विवरण देखें →</a>
+            )}
+            <a
+              href={upd.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-emerald hover:underline"
+            >
+              आधिकारिक स्रोत ↗
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- All 28 States + 8 UTs Quick Directory Preview -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 mt-14">
+    <div class="editorial-card p-6 sm:p-8 bg-paper">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-saffron">पूरा भारत कवरेज</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-indigo mt-0.5">
+            अपने राज्य या केंद्र शासित प्रदेश की योजनाएं देखें
+          </h2>
+          <p class="text-sm text-muted mt-1">
+            देश के सभी 28 राज्यों और 8 केंद्र शासित प्रदेशों की विशेष राज्य योजनाएं और आपके राज्य में लागू केंद्रीय योजनाएं।
+          </p>
+        </div>
+        <a
+          href="/rajya/"
+          class="shrink-0 px-5 py-2.5 rounded-xl bg-indigo hover:bg-saffron text-white text-sm font-bold transition"
+        >
+          सभी 36 राज्य व UT देखें →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+        {quickStates.map((st) => (
+          <a
+            href={`/rajya/${st.slug}/`}
+            class="p-3 rounded-xl border border-line bg-ivory hover:bg-saffron-soft hover:border-saffron transition text-center"
+          >
+            <div class="font-bold text-sm text-indigo">{st.nameHi}</div>
+            <div class="text-[11px] text-muted mt-0.5">{st.nameEn}</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <TrustBanner />
+</BaseLayout>

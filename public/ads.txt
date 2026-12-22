@@ -1,0 +1,3 @@
+# Google AdSense Publisher Verification File
+# अपना AdSense Publisher ID मिलने पर नीचे की लाइन से '#' हटाकर 'pub-0000000000000000' को अपने ID से बदलें:
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildBreadcrumbJsonLd } from '../lib/seo.mjs';
+
+const siteUrl = Astro.site?.toString() || 'https://yojanasetu.pages.dev';
+const breadcrumbs = buildBreadcrumbJsonLd(
+  [
+    { name: 'होम', path: '/' },
+    { name: 'हमारे बारे में', path: '/hamare-baare-mein/' }
+  ],
+  siteUrl
+);
+---
+
+<BaseLayout
+  title="हमारे बारे में (About Us) | योजनासेतु"
+  description="योजनासेतु एक स्वतंत्र नागरिक सूचना पोर्टल है जो भारत सरकार और सभी 28 राज्यों व 8 केंद्र शासित प्रदेशों की योजनाओं की सरल हिंदी जानकारी देता है।"
+  canonicalPath="/hamare-baare-mein/"
+  jsonLd={breadcrumbs}
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+    <h1 class="text-3xl font-extrabold text-indigo">हमारे बारे में (About YojanaSetu)</h1>
+    <div class="editorial-card p-6 sm:p-8 bg-paper space-y-4 text-ink/90 leading-relaxed">
+      <p>
+        <strong>योजनासेतु (YojanaSetu)</strong> एक स्वतंत्र जन-जागरूकता और सूचना पोर्टल है। हमारा उद्देश्य देश के हर नागरिक — चाहे वह किसान हो, विद्यार्थी हो, महिला हो, कारीगर हो या वरिष्ठ नागरिक — तक सरकारी कल्याणकारी योजनाओं की सही जानकारी <strong>सरल और स्पष्ट हिंदी भाषा</strong> में पहुंचाना है।
+      </p>
+      <h2 class="text-xl font-bold text-indigo pt-2">हम जानकारी कैसे सत्यापित करते हैं?</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>हमारी सामग्री केवल भारत सरकार और राज्य सरकारों की आधिकारिक वेबसाइटों (जैसे <code>pib.gov.in</code>, <code>myscheme.gov.in</code>, <code>india.gov.in</code> व राज्य पोर्टल्स) से प्राप्त सूचनाओं पर आधारित होती है।</li>
+        <li>हर योजना पेज पर स्पष्ट रूप से लाभ, पात्रता शर्तें, ज़रूरी दस्तावेज़ और आधिकारिक वेबसाइट का सीधा <code>.gov.in</code> / <code>.nic.in</code> लिंक दिया जाता है।</li>
+        <li>हम कभी भी किसी योजना के आवेदन के लिए कोई शुल्क नहीं लेते और न ही उपयोगकर्ताओं से बैंक पासवर्ड, OTP या आधार नंबर मांगते हैं।</li>
+      </ul>
+      <div class="p-4 rounded-xl bg-saffron-soft border border-saffron/25 text-sm">
+        <strong>स्पष्ट सूचना:</strong> योजनासेतु किसी भी सरकारी मंत्रालय, विभाग या एजेंसी का आधिकारिक पोर्टल नहीं है। आवेदन हमेशा संबंधित योजना की मूल सरकारी वेबसाइट पर ही करना होता है।
+      </div>
+    </div>
+  </article>
+</BaseLayout>

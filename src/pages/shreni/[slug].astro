@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SchemeCard from '../../components/SchemeCard.astro';
+import { loadStates, loadCategories, loadAllSchemes } from '../../lib/catalog.mjs';
+import { buildBreadcrumbJsonLd } from '../../lib/seo.mjs';
+
+export async function getStaticPaths() {
+  const [states, categories, schemes] = await Promise.all([
+    loadStates(),
+    loadCategories(),
+    loadAllSchemes()
+  ]);
+
+  const stateMap = Object.fromEntries([
+    ['central', 'केंद्र सरकार'],
+    ...states.map((s) => [s.slug, s.nameHi])
+  ]);
+
+  return categories.map((category) => ({
+    params: { slug: category.slug },
+    props: {
+      category,
+      categories,
+      stateMap,
+      categorySchemes: schemes.filter((s) => s.category === category.slug)
+    }
+  }));
+}
+
+const { category, categories, stateMap, categorySchemes } = Astro.props;
+const siteUrl = Astro.site?.toString() || 'https://yojanasetu.pages.dev';
+
+const breadcrumbs = buildBreadcrumbJsonLd(
+  [
+    { name: 'होम', path: '/' },
+    { name: 'सभी योजनाएं', path: '/yojana/' },
+    { name: category.nameHi, path: `/shreni/${category.slug}/` }
+  ],
+  siteUrl
+);
+---
+
+<BaseLayout
+  title={`${category.nameHi} की सरकारी योजनाएं 2026 | योजनासेतु`}
+  description={category.descriptionHi}
+  canonicalPath={`/shreni/${category.slug}/`}
+  ogImage={category.image}
+  jsonLd={breadcrumbs}
+>
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-12">
+    <nav class="text-xs sm:text-sm text-muted mb-4" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-saffron">होम</a> /{' '}
+      <a href="/yojana/" class="hover:text-saffron">सभी योजनाएं</a> /{' '}
+      <span class="text-indigo font-semibold">{category.nameHi}</span>
+    </nav>
+
+    <div class="editorial-card overflow-hidden grid grid-cols-1 md:grid-cols-12 mb-10 bg-paper">
+      <div class="md:col-span-5 aspect-video md:aspect-auto bg-parchment">
+        <img src={category.image} alt={category.nameHi} class="w-full h-full object-cover" />
+      </div>
+      <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center gap-3">
+        <span class="inline-block w-fit px-3 py-1 rounded-full bg-saffron-soft text-saffron text-xs font-bold">
+          श्रेणी गाइड ({categorySchemes.length} योजनाएं)
+        </span>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-indigo">{category.nameHi}</h1>
+        <p class="text-sm sm:text-base text-muted leading-relaxed">{category.descriptionHi}</p>
+
+        <div class="flex flex-wrap gap-2 pt-2">
+          {categories.map((c) => (
+            <a
+              href={`/shreni/${c.slug}/`}
+              class:list={[
+                'px-3 py-1 rounded-full text-xs font-bold transition',
+                c.slug === category.slug
+                  ? 'bg-indigo text-white'
+                  : 'bg-parchment text-indigo hover:bg-saffron-soft hover:text-saffron'
+              ]}
+            >
+              {c.shortNameHi}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {categorySchemes.map((scheme) => (
+        <SchemeCard
+          scheme={scheme}
+          stateName={stateMap[scheme.stateSlug] || 'भारत'}
+          categoryName={category.shortNameHi}
+        />
+      ))}
+    </div>
+  </section>
+</BaseLayout>

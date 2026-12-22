@@ -1,0 +1,68 @@
+[
+  {
+    "id": "upd-2026-12-22-pmkisan",
+    "titleHi": "पीएम किसान सम्मान निधि: ई-केवाईसी और भूमि सत्यापन पूरा करने की सलाह जारी",
+    "summaryHi": "कृषि मंत्रालय ने सभी पात्र किसानों से आगामी किस्त से पहले pmkisan.gov.in या नजदीकी CSC केंद्र से e-KYC और आधार-बैंक सीडिंग जांचने की अपील की है।",
+    "publishedAt": "2026-12-22",
+    "sourceDomain": "pmkisan.gov.in",
+    "sourceUrl": "https://pmkisan.gov.in/",
+    "category": "kisan",
+    "stateSlug": "central",
+    "schemeSlug": "pm-kisan-samman-nidhi"
+  },
+  {
+    "id": "upd-2026-12-21-suryaghar",
+    "titleHi": "पीएम सूर्य घर मुफ्त बिजली योजना: रूफटॉप सोलर सब्सिडी आवेदन ऑनलाइन चालू",
+    "summaryHi": "घरों की छत पर 1kW से 3kW तक सोलर पैनल लगाने पर ₹78,000 तक की सीधी सब्सिडी और 300 यूनिट तक मुफ्त बिजली का लाभ पोर्टल पर उपलब्ध है।",
+    "publishedAt": "2026-12-21",
+    "sourceDomain": "pmsuryaghar.gov.in",
+    "sourceUrl": "https://pmsuryaghar.gov.in/",
+    "category": "awas-ration",
+    "stateSlug": "central",
+    "schemeSlug": "pm-surya-ghar-muft-bijli"
+  },
+  {
+    "id": "upd-2026-12-20-ayushman",
+    "titleHi": "आयुष्मान भारत (PM-JAY): 70+ वर्ष के सभी वरिष्ठ नागरिकों के लिए वय वंदना कार्ड सुविधा",
+    "summaryHi": "70 वर्ष या उससे अधिक आयु के सभी वरिष्ठ नागरिकों (आय सीमा से परे) को ₹5 लाख तक सालाना मुफ्त इलाज का अलग वय वंदना कार्ड दिया जा रहा है।",
+    "publishedAt": "2026-12-20",
+    "sourceDomain": "beneficiary.nha.gov.in",
+    "sourceUrl": "https://beneficiary.nha.gov.in/",
+    "category": "swasthya",
+    "stateSlug": "central",
+    "schemeSlug": "ayushman-bharat-pmjay"
+  },
+  {
+    "id": "upd-2026-12-19-vishwakarma",
+    "titleHi": "पीएम विश्वकर्मा योजना: 18 पारंपरिक कारीगर व्यवसायों के लिए टूलकिट व सस्ता लोन",
+    "summaryHi": "बढ़ई, दर्जी, लोहार, कुम्हार, राजमिस्त्री व अन्य कारीगरों को ₹15,000 टूलकिट वाउचर, ट्रेनिंग भत्ता और बिना गारंटी ₹3 लाख तक ऋण की सुविधा जारी है।",
+    "publishedAt": "2026-12-19",
+    "sourceDomain": "pmvishwakarma.gov.in",
+    "sourceUrl": "https://pmvishwakarma.gov.in/",
+    "category": "rozgar-vyapar",
+    "stateSlug": "central",
+    "schemeSlug": "pm-vishwakarma-yojana"
+  },
+  {
+    "id": "upd-2026-12-18-subhadra",
+    "titleHi": "ओडिशा सुभद्रा योजना एवं राज्य महिला सहायता पोर्टल: DBT बैंक लिंकिंग अपडेट",
+    "summaryHi": "पात्र महिला लाभार्थियों को किस्त प्राप्त करने हेतु अपना बैंक खाता आधार व NPCI DBT से सक्रिय रखने का निर्देश दिया गया है।",
+    "publishedAt": "2026-12-18",
+    "sourceDomain": "subhadra.odisha.gov.in",
+    "sourceUrl": "https://subhadra.odisha.gov.in/",
+    "category": "mahila",
+    "stateSlug": "odisha",
+    "schemeSlug": "odisha-subhadra-yojana"
+  },
+  {
+    "id": "upd-2026-12-17-nsp",
+    "titleHi": "नेशनल स्कॉलरशिप पोर्टल (NSP): छात्रों के OTR (One Time Registration) निर्देश",
+    "summaryHi": "केंद्रीय व राज्य छात्रवृत्तियों के लिए आवेदन करने वाले छात्रों को आधिकारिक scholarships.gov.in पर OTR नंबर और आधार सत्यापन पूरा करना होगा।",
+    "publishedAt": "2026-12-17",
+    "sourceDomain": "scholarships.gov.in",
+    "sourceUrl": "https://scholarships.gov.in/",
+    "category": "chhatra",
+    "stateSlug": "central",
+    "schemeSlug": "national-scholarship-portal"
+  }
+]

@@ -1,0 +1,26 @@
+---
+interface Props {
+  slotId?: string;
+  format?: 'auto' | 'horizontal' | 'rectangle';
+}
+
+const { slotId = '', format = 'auto' } = Astro.props;
+const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT || '';
+---
+
+{adsenseClient && slotId && (
+  <div class="my-6 flex flex-col items-center">
+    <span class="text-[10px] uppercase tracking-wider text-muted mb-1">विज्ञापन</span>
+    <ins
+      class="adsbygoogle block w-full"
+      style="display:block"
+      data-ad-client={adsenseClient}
+      data-ad-slot={slotId}
+      data-ad-format={format}
+      data-full-width-responsive="true"
+    ></ins>
+    <script is:inline>
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </div>
+)}

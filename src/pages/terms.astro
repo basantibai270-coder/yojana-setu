@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildBreadcrumbJsonLd } from '../lib/seo.mjs';
+
+const siteUrl = Astro.site?.toString() || 'https://yojanasetu.pages.dev';
+const breadcrumbs = buildBreadcrumbJsonLd(
+  [
+    { name: 'होम', path: '/' },
+    { name: 'नियम और शर्तें', path: '/terms/' }
+  ],
+  siteUrl
+);
+---
+
+<BaseLayout
+  title="नियम और शर्तें (Terms & Conditions) | योजनासेतु"
+  description="योजनासेतु वेबसाइट के उपयोग की नियम और शर्तें।"
+  canonicalPath="/terms/"
+  jsonLd={breadcrumbs}
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+    <h1 class="text-3xl font-extrabold text-indigo">नियम और शर्तें (Terms & Conditions)</h1>
+    <div class="editorial-card p-6 sm:p-8 bg-paper space-y-4 text-sm sm:text-base text-ink/90 leading-relaxed">
+      <p>
+        योजनासेतु वेबसाइट का उपयोग करके आप नीचे दी गई शर्तों से सहमत होते हैं:
+      </p>
+      <ul class="list-disc pl-6 space-y-2.5">
+        <li>यह वेबसाइट केवल जानकारी प्रदान करती है; हम किसी भी सरकारी योजना में लाभ या चयन की गारंटी नहीं देते।</li>
+        <li>वेबसाइट पर उपलब्ध सभी हिंदी विवरण, संरचना और ग्राफिक्स का उपयोग केवल व्यक्तिगत जानकारी के लिए है; बिना अनुमति स्वचालित कॉपी-पेस्ट या व्यावसायिक पुनर्प्रकाशन प्रतिबंधित है।</li>
+        <li>बाहरी सरकारी पोर्टल्स पर जाने के बाद उनके नियम व सेवा शर्तें लागू होंगी; किसी बाहरी वेबसाइट के तकनीकी अवरोध के लिए योजनासेतु उत्तरदायी नहीं है।</li>
+        <li>हम आवश्यकतानुसार सामग्री, नीतियों और इन शर्तों में समय-समय पर सुधार कर सकते हैं।</li>
+      </ul>
+    </div>
+  </article>
+</BaseLayout>
