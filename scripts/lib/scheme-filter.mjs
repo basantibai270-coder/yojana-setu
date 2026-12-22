@@ -91,8 +91,8 @@ export function isRelevantSchemeItem(item) {
 function normalizeForMatch(text) {
   return String(text || '')
     .toLowerCase()
-    .replace(/[()\[\],.:;'"!?|-]/g, ' ')
-    .replace(/\b(202\d|update|updates|अपडेट|योजना|scheme|की|नई|किस्त|को|मंजूरी|जारी)\b/g, ' ')
+    .replace(/[()\[\],.:;'"!?|–—-]/g, ' ')
+    .replace(/(?:^|\s)(202\d|update|updates|अपडेट|योजना|scheme|की|नई|किस्त|को|मंजूरी|जारी)(?=\s|$)/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }

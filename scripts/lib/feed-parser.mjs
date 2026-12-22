@@ -51,3 +51,23 @@ export function parseRssItems(xmlText) {
 
   return items;
 }
+
+export function stripHtmlToExcerpt(html, maxChars = 1500) {
+  if (!html || typeof html !== 'string') return '';
+  const cleaned = html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<noscript[\s\S]*?<\/noscript>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&ndash;/gi, '-')
+    .replace(/&mdash;/gi, '—')
+    .replace(/&amp;/gi, '&')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#\d+;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (cleaned.length <= maxChars) return cleaned;
+  return cleaned.slice(0, Math.max(0, maxChars - 1)).trim() + '…';
+}

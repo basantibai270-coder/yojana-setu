@@ -1,12 +1,16 @@
 import { describe, it, expect } from 'vitest';
-import { parseRssItems } from '../scripts/lib/feed-parser.mjs';
+import { parseRssItems, stripHtmlToExcerpt } from '../scripts/lib/feed-parser.mjs';
 import {
   isTrustedGovUrl,
   isRelevantSchemeItem,
   findDuplicateScheme,
   extractSlugFromTitle
 } from '../scripts/lib/scheme-filter.mjs';
-import { parseAndValidateGeminiScheme } from '../scripts/lib/gemini-writer.mjs';
+import {
+  parseAndValidateGeminiScheme,
+  extractGeminiResponseText,
+  DEFAULT_GEMINI_MODEL
+} from '../scripts/lib/gemini-writer.mjs';
 import { runDailyUpdate } from '../scripts/daily-update.mjs';
 
 describe('Feed Parser', () => {
@@ -34,6 +38,15 @@ describe('Feed Parser', () => {
     expect(items[0].title).toBe('पीएम किसान सम्मान निधि की नई किस्त जारी');
     expect(items[0].link).toBe('https://pib.gov.in/PressReleasePage.aspx?PRID=2100001');
     expect(items[0].isoDate).toBe('2026-12-22');
+  });
+
+  it('strips scripts, styles, and HTML tags into a bounded plain-text excerpt', () => {
+    const html = `<html><head><style>.a{color:red}</style><script>alert(1)</script></head><body><h1>पीएम आवास योजना</h1><p>पात्र ग्रामीण परिवारों को पक्का मकान मिलेगा।</p></body></html>`;
+    const excerpt = stripHtmlToExcerpt(html, 80);
+    expect(excerpt).toContain('पीएम आवास योजना');
+    expect(excerpt).not.toContain('alert(1)');
+    expect(excerpt).not.toContain('<p>');
+    expect(excerpt.length).toBeLessThanOrEqual(80);
   });
 });
 
@@ -90,6 +103,21 @@ describe('Security & Relevance Filtering', () => {
         officialUrl: 'https://pib.gov.in/PressReleasePage.aspx?PRID=99999'
       })?.slug
     ).toBe('pm-kisan-samman-nidhi');
+
+    const awasExisting = [
+      {
+        slug: 'pm-awas-yojana-gramin',
+        titleHi: 'प्रधानमंत्री आवास योजना (ग्रामीण) — PMAY-G',
+        shortTitleHi: 'पीएम आवास योजना ग्रामीण',
+        officialUrl: 'https://pmayg.nic.in/'
+      }
+    ];
+    expect(
+      findDuplicateScheme(awasExisting, {
+        title: 'प्रधानमंत्री आवास योजना–ग्रामीण के अंतर्गत स्वीकृत घर',
+        officialUrl: 'https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2353350'
+      })?.slug
+    ).toBe('pm-awas-yojana-gramin');
   });
 
   it('creates clean ASCII URL slugs', () => {
@@ -197,5 +225,22 @@ describe('Gemini Output Validation & Graceful Updater Fallback', () => {
 
     expect(result.ok).toBe(true);
     expect(result.addedUpdates).toHaveLength(0);
+  });
+
+  it('uses gemini-3.5-flash-lite by default and skips thought parts when reading response text', () => {
+    expect(DEFAULT_GEMINI_MODEL).toBe('gemini-3.5-flash-lite');
+    const text = extractGeminiResponseText({
+      candidates: [
+        {
+          content: {
+            parts: [
+              { thought: true, text: 'internal reasoning...' },
+              { text: '{"slug":"test-yojana"}' }
+            ]
+          }
+        }
+      ]
+    });
+    expect(text).toBe('{"slug":"test-yojana"}');
   });
 });

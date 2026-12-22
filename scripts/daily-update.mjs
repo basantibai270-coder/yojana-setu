@@ -8,7 +8,7 @@ import {
   loadUpdates
 } from '../src/lib/catalog.mjs';
 import { UpdateSchema } from '../src/lib/schemas.mjs';
-import { parseRssItems } from './lib/feed-parser.mjs';
+import { parseRssItems, stripHtmlToExcerpt } from './lib/feed-parser.mjs';
 import {
   isTrustedGovUrl,
   isRelevantSchemeItem,
@@ -123,7 +123,20 @@ export async function runDailyUpdate(options = {}) {
     let updateSummaryHi = item.description || `${item.title} — आधिकारिक सूचना ${sourceDomain} पर प्रकाशित।`;
 
     if (!duplicate && apiKey && addedSchemes.length < maxNewSchemes) {
-      const generated = await generateSchemeWithGemini(item, {
+      let enrichedItem = item;
+      if (!item.description && isTrustedGovUrl(item.link)) {
+        try {
+          const releaseHtml = await fetchTextWithTimeout(item.link, 10000);
+          const excerpt = stripHtmlToExcerpt(releaseHtml, 1800);
+          if (excerpt) {
+            enrichedItem = { ...item, description: excerpt };
+          }
+        } catch {
+          // Proceed cleanly with title alone if press release detail page fails
+        }
+      }
+
+      const generated = await generateSchemeWithGemini(enrichedItem, {
         apiKey,
         states,
         categories,

@@ -1,6 +1,17 @@
 import { SchemeSchema } from '../../src/lib/schemas.mjs';
 import { isTrustedGovUrl, imageForCategory } from './scheme-filter.mjs';
 
+export const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
+
+export function extractGeminiResponseText(body) {
+  const parts = body?.candidates?.[0]?.content?.parts;
+  if (!Array.isArray(parts) || parts.length === 0) return '';
+  const answerPart = parts.find((part) => !part?.thought && typeof part?.text === 'string');
+  if (answerPart) return answerPart.text;
+  const fallbackPart = parts.find((part) => typeof part?.text === 'string');
+  return fallbackPart ? fallbackPart.text : '';
+}
+
 function stripJsonFences(rawText) {
   return String(rawText || '')
     .trim()
@@ -58,12 +69,12 @@ export function parseAndValidateGeminiScheme(rawText, options = {}) {
 }
 
 export async function generateSchemeWithGemini(item, context) {
-  const { apiKey, model = process.env.GEMINI_MODEL || 'gemini-2.5-flash', states, categories, todayIso } = context;
+  const { apiKey, model = process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL, states, categories, todayIso } = context;
   if (!apiKey) {
     return { ok: false, error: 'GEMINI_API_KEY not configured' };
   }
 
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
   const validStates = ['central', ...states.map((s) => s.slug)].join(', ');
   const validCategories = categories.map((c) => c.slug).join(', ');
 
@@ -93,7 +104,10 @@ Source Description: ${item.description || ''}
   try {
     const res = await fetch(endpoint, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey
+      },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: {
@@ -108,7 +122,7 @@ Source Description: ${item.description || ''}
     }
 
     const body = await res.json();
-    const text = body?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    const text = extractGeminiResponseText(body);
     if (!text) {
       return { ok: false, error: 'Empty Gemini response' };
     }
