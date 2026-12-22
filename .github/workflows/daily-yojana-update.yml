@@ -33,11 +33,11 @@ jobs:
           GEMINI_MODEL: 'gemini-2.5-flash'
         run: npm run update:daily
 
-      - name: Run data schema & unit tests
-        run: npm test
-
       - name: Verify production static build
         run: npm run build
+
+      - name: Run data schema, updater & build tests
+        run: npm test
 
       - name: Commit and push new updates
         run: |
