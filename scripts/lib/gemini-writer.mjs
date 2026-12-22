@@ -20,6 +20,16 @@ function stripJsonFences(rawText) {
     .trim();
 }
 
+const VALID_IMAGES = new Set([
+  '/images/cat-kisan.jpg',
+  '/images/cat-mahila.jpg',
+  '/images/cat-student.jpg',
+  '/images/cat-awas.jpg',
+  '/images/cat-health.jpg',
+  '/images/cat-business.jpg',
+  '/images/cat-pension.jpg'
+]);
+
 export function parseAndValidateGeminiScheme(rawText, options = {}) {
   const {
     allowedCategories = new Set([
@@ -39,12 +49,10 @@ export function parseAndValidateGeminiScheme(rawText, options = {}) {
     const cleaned = stripJsonFences(rawText);
     const parsedJson = JSON.parse(cleaned);
 
-    if (
-      parsedJson.category &&
-      !parsedJson.image
-    ) {
+    if (parsedJson.category && !VALID_IMAGES.has(parsedJson.image)) {
       parsedJson.image = imageForCategory(parsedJson.category);
     }
+    parsedJson.featured = false;
 
     const validated = SchemeSchema.safeParse(parsedJson);
     if (!validated.success) {
@@ -80,59 +88,99 @@ export async function generateSchemeWithGemini(item, context) {
 
   const prompt = `
 You are an accurate Hindi government-scheme editor for YojanaSetu.
-Convert the verified government press release below into ONE valid JSON object matching our schema.
+Convert the verified government press release below into ONE valid JSON object matching this EXACT JSON schema (all text in simple, accurate Devanagari Hindi except slug/enums/URLs):
+
+{
+  "slug": "ascii-kebab-case-slug",
+  "titleHi": "योजना का पूरा हिंदी नाम",
+  "shortTitleHi": "संक्षिप्त हिंदी नाम",
+  "summaryHi": "20-35 शब्दों का सरल हिंदी सारांश",
+  "category": "<one of: ${validCategories}>",
+  "stateSlug": "<one of: ${validStates}>",
+  "beneficiaries": ["<1 or more from: kisan, mahila, chhatra, yuva, varishth, garib-parivar, vyapari, shramik>"],
+  "status": "active",
+  "benefitHighlightHi": "मुख्य लाभ एक छोटी पंक्ति में",
+  "publishedAt": "${todayIso}",
+  "updatedAt": "${todayIso}",
+  "lastVerifiedAt": "${todayIso}",
+  "officialUrl": "${item.link}",
+  "sourceNameHi": "संबंधित मंत्रालय या विभाग का हिंदी नाम",
+  "image": "/images/cat-pension.jpg",
+  "overviewHi": "30-60 शब्दों में योजना का सरल विवरण (सिर्फ स्रोत के तथ्यों पर आधारित)",
+  "benefitsTable": [
+    { "labelHi": "योजना लाभ / प्रावधान", "valueHi": "स्रोत के अनुसार विवरण" }
+  ],
+  "eligibilityHi": ["पात्रता बिंदु 1"],
+  "notEligibleHi": ["अपवाद या शर्त (यदि स्रोत में स्पष्ट न हो तो 'आधिकारिक नियम अनुसार अपात्र श्रेणी लागू')"],
+  "documentsHi": ["आधार कार्ड", "निवास / पहचान पत्र", "बैंक पासबुक या संबंधित दस्तावेज़"],
+  "applyStepsHi": [
+    "आधिकारिक सरकारी पोर्टल या संबंधित विभाग की वेबसाइट खोलें।",
+    "जारी आधिकारिक दिशानिर्देश और पात्रता शर्तें ध्यान से पढ़ें।",
+    "निर्धारित प्रक्रिया अनुसार ऑनलाइन या संबंधित कार्यालय में आवेदन पूरा करें।"
+  ],
+  "faqs": [
+    { "q": "इस योजना/घोषणा का मुख्य उद्देश्य क्या है?", "a": "स्रोत के अनुसार सरल उत्तर" },
+    { "q": "आधिकारिक जानकारी कहाँ से जांचें?", "a": "आधिकारिक सरकारी पोर्टल ${item.link} से जानकारी सत्यापित करें।" }
+  ],
+  "featured": false
+}
+
 STRICT RULES:
-- Output ONLY raw JSON (no markdown fences, no commentary).
-- Write clear, simple Hindi (Devanagari) for common citizens.
-- NEVER invent fake amounts, dates, or URLs. Use ONLY facts present in the source item; if an exact amount is not in the source, write "आधिकारिक अधिसूचना के अनुसार".
-- "officialUrl" MUST remain exactly "${item.link}".
-- "slug" MUST be ASCII lowercase kebab-case (3-50 chars, e.g. "pm-example-yojana").
-- "category" MUST be one of: ${validCategories}
-- "stateSlug" MUST be one of: ${validStates}
-- "beneficiaries" MUST be a non-empty array chosen from: ["kisan","mahila","chhatra","yuva","varishth","garib-parivar","vyapari","shramik"]
-- "status" MUST be "active"
-- "publishedAt", "updatedAt", "lastVerifiedAt" MUST be "${todayIso}"
-- "documentsHi" must have at least 3 items, "applyStepsHi" at least 3 items, "faqs" at least 2 Q&A objects ({ "q": "...", "a": "..." }), "benefitsTable" at least 1 row ({ "labelHi": "...", "valueHi": "..." }).
-- "featured" MUST be false.
+- Output ONLY valid JSON matching every key name above exactly (no markdown fences, no extra text).
+- NEVER invent fake amounts, fake dates, or non-government URLs. If an amount is not stated in the source, write "आधिकारिक अधिसूचना के अनुसार".
+- "officialUrl" MUST stay exactly "${item.link}".
+- "featured" MUST stay false.
 
 Source Title: ${item.title}
 Source Date: ${item.isoDate || todayIso}
 Source URL: ${item.link}
-Source Description: ${item.description || ''}
+Source Details: ${item.description || ''}
 `.trim();
 
-  try {
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': apiKey
-      },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          temperature: 0.2,
-          responseMimeType: 'application/json'
+  const maxAttempts = 2;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey
+        },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            temperature: 0.2,
+            responseMimeType: 'application/json'
+          }
+        })
+      });
+
+      if (!res.ok) {
+        if ((res.status === 429 || res.status === 503) && attempt < maxAttempts) {
+          await new Promise((r) => setTimeout(r, 1500));
+          continue;
         }
-      })
-    });
+        return { ok: false, error: `Gemini HTTP ${res.status}` };
+      }
 
-    if (!res.ok) {
-      return { ok: false, error: `Gemini HTTP ${res.status}` };
+      const body = await res.json();
+      const text = extractGeminiResponseText(body);
+      if (!text) {
+        return { ok: false, error: 'Empty Gemini response' };
+      }
+
+      return parseAndValidateGeminiScheme(text, {
+        allowedCategories: new Set(categories.map((c) => c.slug)),
+        allowedStates: new Set(['central', ...states.map((s) => s.slug)]),
+        requireGovDomain: true
+      });
+    } catch (err) {
+      if (attempt < maxAttempts) {
+        await new Promise((r) => setTimeout(r, 1000));
+        continue;
+      }
+      return { ok: false, error: err instanceof Error ? err.message : 'Gemini request failed' };
     }
-
-    const body = await res.json();
-    const text = extractGeminiResponseText(body);
-    if (!text) {
-      return { ok: false, error: 'Empty Gemini response' };
-    }
-
-    return parseAndValidateGeminiScheme(text, {
-      allowedCategories: new Set(categories.map((c) => c.slug)),
-      allowedStates: new Set(['central', ...states.map((s) => s.slug)]),
-      requireGovDomain: true
-    });
-  } catch (err) {
-    return { ok: false, error: err instanceof Error ? err.message : 'Gemini request failed' };
   }
+  return { ok: false, error: 'Gemini request failed' };
 }

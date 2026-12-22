@@ -243,4 +243,47 @@ describe('Gemini Output Validation & Graceful Updater Fallback', () => {
     });
     expect(text).toBe('{"slug":"test-yojana"}');
   });
+
+  it('fills derived image path from category when Gemini omits image', () => {
+    const jsonWithoutImage = JSON.stringify({
+      slug: 'pm-ebus-seva-yojana',
+      titleHi: 'पीएम ई-बस सेवा योजना',
+      shortTitleHi: 'पीएम ई-बस सेवा',
+      summaryHi: 'शहरी सार्वजनिक परिवहन में हरित इलेक्ट्रिक बसों की सुविधा का विस्तार।',
+      category: 'rozgar-vyapar',
+      stateSlug: 'central',
+      beneficiaries: ['yuva', 'shramik'],
+      status: 'active',
+      benefitHighlightHi: 'आधुनिक ई-बस सार्वजनिक परिवहन सुविधा',
+      publishedAt: '2026-12-22',
+      updatedAt: '2026-12-22',
+      lastVerifiedAt: '2026-12-22',
+      officialUrl: 'https://pib.gov.in/PressReleaseIframePage.aspx?PRID=9998887',
+      sourceNameHi: 'आवासन और शहरी कार्य मंत्रालय, भारत सरकार',
+      overviewHi: 'केंद्र सरकार की यह पहल राज्यों और शहरों में प्रदूषण रहित ई-बस संचालन को बढ़ावा देती है।',
+      benefitsTable: [{ labelHi: 'मुख्य लाभ', valueHi: 'इलेक्ट्रिक बस नेटवर्क विस्तार' }],
+      eligibilityHi: ['पात्र राज्य एवं शहरी परिवहन निकाय व नागरिक'],
+      notEligibleHi: ['गैर-अधिसूचित निजी व्यावसायिक वाहन'],
+      documentsHi: ['आधार कार्ड', 'निवास प्रमाण', 'यात्रा पास / पहचान पत्र'],
+      applyStepsHi: [
+        'आधिकारिक पोर्टल पर अधिसूचना देखें',
+        'संबंधित राज्य परिवहन पोर्टल खोलें',
+        'यात्रा पास या सेवा के लिए पंजीकरण करें'
+      ],
+      faqs: [
+        { q: 'यह सेवा किन शहरों में लागू है?', a: 'अधिसूचित शहरों में चरणबद्ध लागू की जा रही है।' },
+        { q: 'आधिकारिक सूचना कहाँ देखें?', a: 'pib.gov.in और मंत्रालय के पोर्टल पर देखें।' }
+      ]
+    });
+
+    const parsed = parseAndValidateGeminiScheme(jsonWithoutImage, {
+      allowedCategories: new Set(['rozgar-vyapar']),
+      allowedStates: new Set(['central']),
+      requireGovDomain: true
+    });
+
+    expect(parsed.ok).toBe(true);
+    expect(parsed.data.image).toBe('/images/cat-business.jpg');
+    expect(parsed.data.featured).toBe(false);
+  });
 });
