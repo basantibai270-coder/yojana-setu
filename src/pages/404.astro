@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="पेज नहीं मिला (404) | योजनासेतु"
+  description="माफ़ कीजिए, आप जिस पेज को खोज रहे हैं वह उपलब्ध नहीं है। योजनासेतु पर सभी सरकारी योजनाएं और राज्य गाइड देखें।"
+  canonicalPath="/404/"
+>
+  <section class="max-w-3xl mx-auto px-4 sm:px-6 py-16 text-center space-y-5">
+    <div class="inline-block px-4 py-1.5 rounded-full bg-saffron-soft text-saffron font-extrabold text-sm">
+      404 — पेज नहीं मिला
+    </div>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-indigo">
+      माफ़ कीजिए, यह पेज उपलब्ध नहीं है
+    </h1>
+    <p class="text-base text-muted leading-relaxed">
+      हो सकता है लिंक बदल गया हो या पता गलत टाइप हुआ हो। आप नीचे दिए गए विकल्पों से अपनी सरकारी योजना तुरंत खोज सकते हैं:
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+      <a href="/" class="px-5 py-3 rounded-xl bg-indigo text-white font-bold text-sm hover:bg-saffron transition">
+        होम पेज पर जाएं
+      </a>
+      <a href="/khoj/" class="px-5 py-3 rounded-xl bg-saffron text-white font-bold text-sm hover:bg-indigo transition">
+        पात्रता से योजना खोजें
+      </a>
+      <a href="/rajya/" class="px-5 py-3 rounded-xl border border-line bg-paper text-indigo font-bold text-sm hover:bg-parchment transition">
+        सभी 28 राज्य व 8 UT देखें
+      </a>
+    </div>
+  </section>
+</BaseLayout>
