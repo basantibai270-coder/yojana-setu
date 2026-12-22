@@ -20,16 +20,6 @@ function stripJsonFences(rawText) {
     .trim();
 }
 
-const VALID_IMAGES = new Set([
-  '/images/cat-kisan.jpg',
-  '/images/cat-mahila.jpg',
-  '/images/cat-student.jpg',
-  '/images/cat-awas.jpg',
-  '/images/cat-health.jpg',
-  '/images/cat-business.jpg',
-  '/images/cat-pension.jpg'
-]);
-
 export function parseAndValidateGeminiScheme(rawText, options = {}) {
   const {
     allowedCategories = new Set([
@@ -49,7 +39,7 @@ export function parseAndValidateGeminiScheme(rawText, options = {}) {
     const cleaned = stripJsonFences(rawText);
     const parsedJson = JSON.parse(cleaned);
 
-    if (parsedJson.category && !VALID_IMAGES.has(parsedJson.image)) {
+    if (parsedJson.category) {
       parsedJson.image = imageForCategory(parsedJson.category);
     }
     parsedJson.featured = false;

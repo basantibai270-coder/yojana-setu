@@ -286,4 +286,45 @@ describe('Gemini Output Validation & Graceful Updater Fallback', () => {
     expect(parsed.data.image).toBe('/images/cat-business.jpg');
     expect(parsed.data.featured).toBe(false);
   });
+
+  it('always overrides placeholder category image to match the scheme category', () => {
+    const mismatched = JSON.stringify({
+      slug: 'kisan-urvarak-test',
+      titleHi: 'किसान उर्वरक आपूर्ति योजना',
+      shortTitleHi: 'किसान उर्वरक आपूर्ति',
+      summaryHi: 'किसानों को समय पर खाद व उर्वरक उपलब्ध कराने की योजना।',
+      category: 'kisan',
+      stateSlug: 'central',
+      beneficiaries: ['kisan'],
+      status: 'active',
+      benefitHighlightHi: 'किसानों को समय पर उर्वरक आपूर्ति',
+      publishedAt: '2026-12-22',
+      updatedAt: '2026-12-22',
+      lastVerifiedAt: '2026-12-22',
+      officialUrl: 'https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2353439',
+      sourceNameHi: 'रसायन एवं उर्वरक मंत्रालय',
+      image: '/images/cat-pension.jpg',
+      overviewHi: 'यह योजना देशभर के किसानों को उर्वरकों की समय पर आपूर्ति सुनिश्चित करती है।',
+      benefitsTable: [{ labelHi: 'मुख्य लाभ', valueHi: 'पर्याप्त उर्वरक आपूर्ति' }],
+      eligibilityHi: ['देश के सभी किसान'],
+      notEligibleHi: ['गैर-कृषि व्यावसायिक जमाखोर'],
+      documentsHi: ['आधार कार्ड', 'किसान पहचान पत्र', 'खतौनी दस्तावेज'],
+      applyStepsHi: ['आधिकारिक पोर्टल खोलें', 'दिशानिर्देश पढ़ें', 'केंद्र से उर्वरक लें'],
+      faqs: [
+        { q: 'उद्देश्य क्या है?', a: 'उर्वरकों की समय पर आपूर्ति।' },
+        { q: 'आधिकारिक स्रोत क्या है?', a: 'pib.gov.in पर देखें।' }
+      ],
+      featured: true
+    });
+
+    const parsed = parseAndValidateGeminiScheme(mismatched, {
+      allowedCategories: new Set(['kisan']),
+      allowedStates: new Set(['central']),
+      requireGovDomain: true
+    });
+
+    expect(parsed.ok).toBe(true);
+    expect(parsed.data.image).toBe('/images/cat-kisan.jpg');
+    expect(parsed.data.featured).toBe(false);
+  });
 });
