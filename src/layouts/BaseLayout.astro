@@ -22,10 +22,13 @@ const {
   jsonLd
 } = Astro.props;
 
-const siteUrl = Astro.site?.toString() || 'https://yojanasetu.pages.dev';
+const siteUrl = Astro.site?.toString() || 'https://yojana-setu.basantibai270.workers.dev';
 const canonicalUrl = toAbsoluteUrl(canonicalPath, siteUrl);
 const absoluteOgImage = toAbsoluteUrl(ogImage, siteUrl);
 const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT || '';
+const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN || '';
+const gaMeasurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID || '';
+const gscVerification = import.meta.env.PUBLIC_GSC_VERIFICATION || '';
 const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 ---
 
@@ -57,6 +60,9 @@ const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
     <meta name="twitter:image" content={absoluteOgImage} />
 
     <meta name="theme-color" content="#14213D" />
+    {gscVerification && (
+      <meta name="google-site-verification" content={gscVerification} />
+    )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Devanagari Typography -->
@@ -72,6 +78,34 @@ const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
         async
         src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
         crossorigin="anonymous"
+      />
+    )}
+
+    {gaMeasurementId && (
+      <>
+        <script
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaMeasurementId)}`}
+        />
+        <script
+          is:inline
+          define:vars={{ gaMeasurementId }}
+        >
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            window.dataLayer.push(arguments);
+          }
+          gtag('js', new Date());
+          gtag('config', gaMeasurementId);
+        </script>
+      </>
+    )}
+
+    {cfAnalyticsToken && (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: cfAnalyticsToken })}
       />
     )}
 
