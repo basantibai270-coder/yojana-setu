@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yojanasetu.pages.dev/sitemap-index.xml
+Sitemap: https://yojana-setu.basantibai270.workers.dev/sitemap-index.xml
