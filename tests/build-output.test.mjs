@@ -19,6 +19,9 @@ describe('Production Build Output Verification', () => {
     expect(homeHtml).toContain('<time datetime=');
     expect(homeHtml).toMatch(/<a[^>]+href="https:\/\/pmkisan\.gov\.in\/"[^>]+target="_blank"/);
     expect(homeHtml).toMatch(/ticker-track[\s\S]*दिसंबर 2026/);
+    expect(homeHtml).toContain(
+      '<meta name="google-site-verification" content="6C7OqSN3EocwoVAAnO5_vU7hapgtlfNh5-A-a96DbJo">'
+    );
 
     const requiredFiles = [
       'sitemap-index.xml',
