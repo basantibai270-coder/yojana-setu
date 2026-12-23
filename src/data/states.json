@@ -6,7 +6,7 @@
     "type": "state",
     "regionHi": "उत्तर भारत",
     "capitalHi": "लखनऊ",
-    "officialPortalUrl": "https://up.gov.in/",
+    "officialPortalUrl": "https://edistrict.up.gov.in/",
     "portalNameHi": "उत्तर प्रदेश सरकार आधिकारिक पोर्टल"
   },
   {
@@ -176,7 +176,7 @@
     "type": "state",
     "regionHi": "दक्षिण भारत",
     "capitalHi": "बेंगलुरु",
-    "officialPortalUrl": "https://www.karnataka.gov.in/",
+    "officialPortalUrl": "https://sevasindhu.karnataka.gov.in/",
     "portalNameHi": "कर्नाटक सरकार आधिकारिक पोर्टल"
   },
   {
@@ -296,7 +296,7 @@
     "type": "ut",
     "regionHi": "केंद्र शासित प्रदेश",
     "capitalHi": "श्रीनगर / जम्मू",
-    "officialPortalUrl": "https://jk.gov.in/",
+    "officialPortalUrl": "https://www.myscheme.gov.in/search/state/Jammu%20and%20Kashmir",
     "portalNameHi": "जम्मू-कश्मीर प्रशासनिक पोर्टल"
   },
   {
@@ -336,7 +336,7 @@
     "type": "ut",
     "regionHi": "केंद्र शासित प्रदेश",
     "capitalHi": "श्री विजयपुरम (पोर्ट ब्लेयर)",
-    "officialPortalUrl": "https://www.andaman.gov.in/",
+    "officialPortalUrl": "https://andamannicobar.gov.in/",
     "portalNameHi": "अंडमान-निकोबार प्रशासन पोर्टल"
   },
   {

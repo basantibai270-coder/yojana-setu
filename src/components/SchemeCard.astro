@@ -61,15 +61,21 @@ const domain = new URL(scheme.officialUrl).hostname.replace(/^www\./, '');
     </div>
 
     <div class="pt-3 border-t border-line flex items-center justify-between gap-2 text-xs">
-      <div class="flex items-center gap-1.5 text-emerald font-semibold truncate">
+      <a
+        href={scheme.officialUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center gap-1.5 text-emerald font-semibold truncate hover:underline"
+        title={`${domain} — आधिकारिक वेबसाइट खोलें`}
+      >
         <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
           <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.707-9.293a1 1 0 0 0-1.414-1.414L9 10.586 7.707 9.293a1 1 0 0 0-1.414 1.414l2 2a1 1 0 0 0 1.414 0l4-4Z" clip-rule="evenodd" />
         </svg>
-        <span class="truncate" title={domain}>{domain}</span>
-      </div>
-      <div class="text-muted shrink-0">
-        {formatHindiDate(scheme.updatedAt)}
-      </div>
+        <span class="truncate">{domain} ↗</span>
+      </a>
+      <time datetime={scheme.updatedAt} class="text-muted font-medium shrink-0">
+        अपडेट: {formatHindiDate(scheme.updatedAt)}
+      </time>
     </div>
 
     <a

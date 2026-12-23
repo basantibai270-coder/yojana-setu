@@ -1,4 +1,6 @@
 ---
+import { formatHindiDate } from '../lib/seo.mjs';
+
 interface Props {
   states: Array<{ slug: string; nameHi: string; nameEn: string }>;
   categories: Array<{ slug: string; nameHi: string }>;
@@ -11,6 +13,7 @@ interface Props {
     stateSlug: string;
     beneficiaries: string[];
     benefitHighlightHi: string;
+    updatedAt: string;
     officialUrl: string;
     image: string;
   }>;
@@ -18,6 +21,18 @@ interface Props {
 }
 
 const { states, categories, schemes, compact = false } = Astro.props;
+
+const schemesForFinder = schemes.map((s) => {
+  let officialDomain = '';
+  try {
+    officialDomain = new URL(s.officialUrl).hostname.replace(/^www\./, '');
+  } catch {}
+  return {
+    ...s,
+    officialDomain,
+    displayDateHi: formatHindiDate(s.updatedAt)
+  };
+});
 
 const beneficiaryOptions = [
   { value: 'all', label: 'सभी नागरिक' },
@@ -122,7 +137,7 @@ const stateMap = Object.fromEntries([
 <script
   is:inline
   define:vars={{
-    schemesData: schemes,
+    schemesData: schemesForFinder,
     stateMap,
     compactMode: compact
   }}
@@ -197,16 +212,33 @@ const stateMap = Object.fromEntries([
       resultsEl.innerHTML = shown
         .map((s) => {
           const stateLabel = stateMap[s.stateSlug] || 'सरकारी योजना';
+          const schemePath = `/yojana/${encodeURIComponent(s.slug)}/`;
           return `
-            <a href="/yojana/${encodeURIComponent(s.slug)}/" class="block p-4 rounded-xl border border-line bg-ivory/70 hover:bg-white hover:border-saffron transition group">
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo text-white">${escapeHtml(stateLabel)}</span>
-                <span class="text-[11px] font-bold text-saffron">${escapeHtml(s.benefitHighlightHi)}</span>
+            <article class="p-4 rounded-xl border border-line bg-ivory/70 hover:bg-white hover:border-saffron transition flex flex-col justify-between gap-2.5 group">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo text-white">${escapeHtml(stateLabel)}</span>
+                  <time datetime="${escapeHtml(s.updatedAt || '')}" class="text-[11px] font-semibold text-muted shrink-0">
+                    तारीख: ${escapeHtml(s.displayDateHi || '')}
+                  </time>
+                </div>
+                <div class="text-[11px] font-bold text-saffron mb-1">${escapeHtml(s.benefitHighlightHi)}</div>
+                <h3 class="font-bold text-indigo text-base group-hover:text-saffron transition leading-snug">
+                  <a href="${schemePath}" class="hover:underline">${escapeHtml(s.shortTitleHi)}</a>
+                </h3>
+                <p class="text-xs text-muted mt-1.5 line-clamp-2 leading-relaxed">${escapeHtml(s.summaryHi)}</p>
               </div>
-              <h3 class="font-bold text-indigo text-base group-hover:text-saffron transition leading-snug">${escapeHtml(s.shortTitleHi)}</h3>
-              <p class="text-xs text-muted mt-1.5 line-clamp-2 leading-relaxed">${escapeHtml(s.summaryHi)}</p>
-              <div class="mt-2.5 text-xs font-bold text-emerald">विवरण पढ़ें →</div>
-            </a>
+              <div class="pt-2.5 border-t border-line flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+                <a href="${schemePath}" class="text-saffron hover:underline shrink-0">विवरण पढ़ें →</a>
+                <a
+                  href="${escapeHtml(s.officialUrl)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-emerald hover:underline break-all"
+                  title="आधिकारिक वेबसाइट (${escapeHtml(s.officialDomain)}) खोलें"
+                >${escapeHtml(s.officialDomain)} ↗</a>
+              </div>
+            </article>
           `;
         })
         .join('');

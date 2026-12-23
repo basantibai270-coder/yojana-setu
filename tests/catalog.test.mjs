@@ -101,4 +101,30 @@ describe('YojanaSetu Catalog & Schemas', () => {
       expect(parsed.success, `Invalid update ${u.id}`).toBe(true);
     }
   });
+
+  it('excludes known broken or unreachable government portal URLs across schemes and states', async () => {
+    const [states, schemes] = await Promise.all([loadStates(), loadAllSchemes()]);
+    const brokenHosts = new Set([
+      'pmayg.nic.in',
+      'udyami.bihar.gov.in',
+      'pmsvanidhi.mohua.gov.in',
+      'www.andaman.gov.in',
+      'jk.gov.in',
+      'www.karnataka.gov.in',
+      'sevasindhugs.karnataka.gov.in',
+      'kmut.tn.gov.in',
+      'www.wbkanyashree.gov.in',
+      'up.gov.in'
+    ]);
+
+    for (const sc of schemes) {
+      const host = new URL(sc.officialUrl).hostname.toLowerCase();
+      expect(brokenHosts.has(host), `Scheme ${sc.slug} still uses broken host ${host}`).toBe(false);
+    }
+
+    for (const st of states) {
+      const host = new URL(st.officialPortalUrl).hostname.toLowerCase();
+      expect(brokenHosts.has(host), `State ${st.slug} still uses broken host ${host}`).toBe(false);
+    }
+  });
 });

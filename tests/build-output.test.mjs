@@ -14,6 +14,11 @@ describe('Production Build Output Verification', () => {
     expect(homeHtml).toContain('<html lang="hi"');
     expect(homeHtml).toContain('योजनासेतु');
     expect(homeHtml).toContain('application/ld+json');
+    expect(homeHtml).toContain('displayDateHi');
+    expect(homeHtml).toContain('आधिकारिक वेबसाइट');
+    expect(homeHtml).toContain('<time datetime=');
+    expect(homeHtml).toMatch(/<a[^>]+href="https:\/\/pmkisan\.gov\.in\/"[^>]+target="_blank"/);
+    expect(homeHtml).toMatch(/ticker-track[\s\S]*दिसंबर 2026/);
 
     const requiredFiles = [
       'sitemap-index.xml',

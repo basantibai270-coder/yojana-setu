@@ -59,7 +59,9 @@ const categoryCounts = Object.fromEntries(
             >
               <span class="w-1.5 h-1.5 rounded-full bg-emerald" aria-hidden="true"></span>
               <span>{upd.titleHi}</span>
-              <span class="text-xs text-muted">({upd.sourceDomain})</span>
+              <span class="text-xs text-muted">
+                ({formatHindiDate(upd.publishedAt)} • {upd.sourceDomain})
+              </span>
             </a>
           ))}
         </div>
