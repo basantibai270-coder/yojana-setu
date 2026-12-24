@@ -1,5 +1,59 @@
 [
   {
+    "id": "upd-2026-12-24-m9hq7t",
+    "titleHi": "अन्य पिछड़ा वर्ग कल्याण और सामाजिक-आर्थिक सशक्तीकरण पहल",
+    "summaryHi": "सामाजिक न्याय और अधिकारिता मंत्रालय अन्य पिछड़ा वर्गों के कल्याण, शिक्षा, रोजगार और सामाजिक-आर्थिक सशक्तीकरण के लिए मौजूदा नियमों के तहत योजनाओं की नियमित समीक्षा और प्रभावी क्रियान्वयन सुनिश्चित कर रहा है।",
+    "publishedAt": "2026-12-24",
+    "sourceDomain": "pib.gov.in",
+    "sourceUrl": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354247",
+    "category": "pension-suraksha",
+    "stateSlug": "central",
+    "schemeSlug": "obc-kalyan-evam-sashaktikaran-yojana"
+  },
+  {
+    "id": "upd-2026-12-24-m9hq4e",
+    "titleHi": "अनुसूचित जातियों और अन्य पिछड़े वर्गों के शैक्षिक एवं आर्थिक सशक्तिकरण की कल्याणकारी योजनाएं",
+    "summaryHi": "सामाजिक न्याय और अधिकारिता मंत्रालय द्वारा अनुसूचित जातियों और अन्य पिछड़े वर्गों के शैक्षिक, आर्थिक और सामाजिक सशक्तिकरण के लिए पोस्ट-मैट्रिक छात्रवृत्ति, ऋण और बुनियादी ढांचा विकास योजनाएं चलाई जा रही हैं।",
+    "publishedAt": "2026-12-24",
+    "sourceDomain": "pib.gov.in",
+    "sourceUrl": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354208",
+    "category": "pension-suraksha",
+    "stateSlug": "central",
+    "schemeSlug": "sc-obc-shaikshik-evam-arthik-sashaktikaran-yojana"
+  },
+  {
+    "id": "upd-2026-12-24-m9hq4b",
+    "titleHi": "अनुसूचित जातियों के लिए पोस्ट-मैट्रिक छात्रवृत्ति योजना",
+    "summaryHi": "सामाजिक न्याय और अधिकारिता मंत्रालय द्वारा अनुसूचित जाति के विद्यार्थियों के शैक्षिक सशक्तीकरण हेतु पोस्ट-मैट्रिक छात्रवृत्ति योजना को 31 मार्च 2027 तक बढ़ाया गया है, जिससे लाखों विद्यार्थियों को वित्तीय सहायता मिलती है।",
+    "publishedAt": "2026-12-24",
+    "sourceDomain": "pib.gov.in",
+    "sourceUrl": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354205",
+    "category": "chhatra",
+    "stateSlug": "central",
+    "schemeSlug": "post-matric-scholarship-scheme-sc-social-justice"
+  },
+  {
+    "id": "upd-2026-12-24-m9hpkg",
+    "titleHi": "पीएम सूर्य घर: मुफ्त बिजली योजना ने 75 लाख लाभार्थी घरों का लक्ष्य प्राप्त किया",
+    "summaryHi": "पीएम सूर्य घर: मुफ्त बिजली योजना ने 75 लाख लाभार्थी घरों का लक्ष्य प्राप्त किया — आधिकारिक सूचना pib.gov.in पर प्रकाशित।",
+    "publishedAt": "2026-12-24",
+    "sourceDomain": "pib.gov.in",
+    "sourceUrl": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354183",
+    "category": "awas-ration",
+    "stateSlug": "central",
+    "schemeSlug": "pm-surya-ghar-muft-bijli"
+  },
+  {
+    "id": "upd-2026-12-24-m9hq59",
+    "titleHi": "सामाजिक न्‍याय और अधिकारिता मंत्रालय ने व्यापक सहायता पहलों के माध्यम से वरिष्ठ नागरिकों के कल्याण, सामाजिक समावेशन और गरिमापूर्ण वृद्धावस्था को बढ़ावा दिया",
+    "summaryHi": "सामाजिक न्‍याय और अधिकारिता मंत्रालय ने व्यापक सहायता पहलों के माध्यम से वरिष्ठ नागरिकों के कल्याण, सामाजिक समावेशन और गरिमापूर्ण वृद्धावस्था को बढ़ावा दिया — आधिकारिक सूचना pib.gov.in पर प्रकाशित।",
+    "publishedAt": "2026-12-24",
+    "sourceDomain": "pib.gov.in",
+    "sourceUrl": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354218",
+    "category": "pension-suraksha",
+    "stateSlug": "central"
+  },
+  {
     "id": "upd-2026-12-23-m9h8cf",
     "titleHi": "सहारा रिफंड पोर्टल योजना",
     "summaryHi": "सहारा समूह की सहकारी समितियों के वास्तविक जमाकर्ताओं को उनकी वैध जमा राशि पारदर्शी तरीके से सीधे बैंक खाते में वापस दिलाने हेतु माननीय सर्वोच्च न्यायालय के आदेशानुसार पोर्टल।",
