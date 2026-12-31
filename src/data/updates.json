@@ -1,5 +1,48 @@
 [
   {
+    "id": "upd-2026-12-31-m9jqu1",
+    "titleHi": "कृषि और किसान कल्याण मंत्रालय के कृषि और किसान कल्याण विभाग की वर्षांत समीक्षा 2026",
+    "summaryHi": "वर्ष 2026 के दौरान कृषि क्षेत्र में रिकॉर्ड खाद्यान्न उत्पादन, पीएम किसान निधि वितरण, कृषि ऋण प्रवाह में वृद्धि और कृषि अवसंरचना निधि के तहत महत्वपूर्ण उपलब्धियां हासिल की गईं।",
+    "publishedAt": "2026-12-31",
+    "sourceDomain": "pib.gov.in",
+    "sourceUrl": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2357723",
+    "category": "kisan",
+    "stateSlug": "central",
+    "schemeSlug": "krishi-aur-kisan-kalyan-mantralaya-varshant-sameeksha-2026"
+  },
+  {
+    "id": "upd-2026-12-31-m9jqwj",
+    "titleHi": "एआई शासन, रोज़गार सुरक्षा और श्रम बल की तैयारी को मज़बूत करने की पहल",
+    "summaryHi": "एआई से जुड़े बदलावों को देखते हुए सरकार ने एआई शासन और रोज़गार सुरक्षा को मज़बूत किया है। एक करोड़ से अधिक युवाओं को एआई कौशल में प्रशिक्षित किया जाएगा।",
+    "publishedAt": "2026-12-31",
+    "sourceDomain": "pib.gov.in",
+    "sourceUrl": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2357750",
+    "category": "rozgar-vyapar",
+    "stateSlug": "central",
+    "schemeSlug": "ai-governance-employment-security-labour-force-2026"
+  },
+  {
+    "id": "upd-2026-12-31-m9jqsc",
+    "titleHi": "प्रधानमंत्री द्वारा कार्य आरंभ करने से पूर्व सुनियोजित योजना एवं सुभाषित साझा करने की घोषणा",
+    "summaryHi": "प्रधानमंत्री श्री नरेन्द्र मोदी ने किसी भी कार्य को शुरू करने से पहले स्थान, सामर्थ्य, कार्य की प्रकृति, कार्यनीति और समय का आकलन करने वाले संस्कृत सुभाषित को साझा किया है।",
+    "publishedAt": "2026-12-31",
+    "sourceDomain": "pib.gov.in",
+    "sourceUrl": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2357704",
+    "category": "pension-suraksha",
+    "stateSlug": "central",
+    "schemeSlug": "pradhan-mantri-sanskrit-subhashit-yojana-niti"
+  },
+  {
+    "id": "upd-2026-12-31-m9jq6p",
+    "titleHi": "रक्षा मंत्री ने गरीबी उन्मूलन, रोजगार के अवसरों के सृजन और सामाजिक-आर्थिक विकास को बढ़ावा देने में रक्षा मंत्रालय के योगदान का उल्लेख किया",
+    "summaryHi": "रक्षा मंत्री ने गरीबी उन्मूलन, रोजगार के अवसरों के सृजन और सामाजिक-आर्थिक विकास को बढ़ावा देने में रक्षा मंत्रालय के योगदान का उल्लेख किया — आधिकारिक सूचना pib.gov.in पर प्रकाशित।",
+    "publishedAt": "2026-12-31",
+    "sourceDomain": "pib.gov.in",
+    "sourceUrl": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2357660",
+    "category": "pension-suraksha",
+    "stateSlug": "central"
+  },
+  {
     "id": "upd-2026-12-31-m9joq7",
     "titleHi": "पुडुचेरी में भीख मांगने वाले लोगों के पुनर्वास के लिए स्माइल-भिक्षावृत्ति उप-योजना",
     "summaryHi": "सामाजिक न्याय और अधिकारिता मंत्रालय द्वारा पुडुचेरी में भीख मांगने वाले लोगों के पुनर्वास के लिए स्माइल-भिक्षावृत्ति उप-योजना के तहत 90.65 लाख रुपए मंजूर और जारी किए गए हैं।",
@@ -595,49 +638,5 @@
     "sourceUrl": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2353351",
     "category": "rozgar-vyapar",
     "stateSlug": "central"
-  },
-  {
-    "id": "upd-2026-12-22-pmkisan",
-    "titleHi": "पीएम किसान सम्मान निधि: ई-केवाईसी और भूमि सत्यापन पूरा करने की सलाह जारी",
-    "summaryHi": "कृषि मंत्रालय ने सभी पात्र किसानों से आगामी किस्त से पहले pmkisan.gov.in या नजदीकी CSC केंद्र से e-KYC और आधार-बैंक सीडिंग जांचने की अपील की है।",
-    "publishedAt": "2026-12-22",
-    "sourceDomain": "pmkisan.gov.in",
-    "sourceUrl": "https://pmkisan.gov.in/",
-    "category": "kisan",
-    "stateSlug": "central",
-    "schemeSlug": "pm-kisan-samman-nidhi"
-  },
-  {
-    "id": "upd-2026-12-21-suryaghar",
-    "titleHi": "पीएम सूर्य घर मुफ्त बिजली योजना: रूफटॉप सोलर सब्सिडी आवेदन ऑनलाइन चालू",
-    "summaryHi": "घरों की छत पर 1kW से 3kW तक सोलर पैनल लगाने पर ₹78,000 तक की सीधी सब्सिडी और 300 यूनिट तक मुफ्त बिजली का लाभ पोर्टल पर उपलब्ध है।",
-    "publishedAt": "2026-12-21",
-    "sourceDomain": "pmsuryaghar.gov.in",
-    "sourceUrl": "https://pmsuryaghar.gov.in/",
-    "category": "awas-ration",
-    "stateSlug": "central",
-    "schemeSlug": "pm-surya-ghar-muft-bijli"
-  },
-  {
-    "id": "upd-2026-12-20-ayushman",
-    "titleHi": "आयुष्मान भारत (PM-JAY): 70+ वर्ष के सभी वरिष्ठ नागरिकों के लिए वय वंदना कार्ड सुविधा",
-    "summaryHi": "70 वर्ष या उससे अधिक आयु के सभी वरिष्ठ नागरिकों (आय सीमा से परे) को ₹5 लाख तक सालाना मुफ्त इलाज का अलग वय वंदना कार्ड दिया जा रहा है।",
-    "publishedAt": "2026-12-20",
-    "sourceDomain": "beneficiary.nha.gov.in",
-    "sourceUrl": "https://beneficiary.nha.gov.in/",
-    "category": "swasthya",
-    "stateSlug": "central",
-    "schemeSlug": "ayushman-bharat-pmjay"
-  },
-  {
-    "id": "upd-2026-12-19-vishwakarma",
-    "titleHi": "पीएम विश्वकर्मा योजना: 18 पारंपरिक कारीगर व्यवसायों के लिए टूलकिट व सस्ता लोन",
-    "summaryHi": "बढ़ई, दर्जी, लोहार, कुम्हार, राजमिस्त्री व अन्य कारीगरों को ₹15,000 टूलकिट वाउचर, ट्रेनिंग भत्ता और बिना गारंटी ₹3 लाख तक ऋण की सुविधा जारी है।",
-    "publishedAt": "2026-12-19",
-    "sourceDomain": "pmvishwakarma.gov.in",
-    "sourceUrl": "https://pmvishwakarma.gov.in/",
-    "category": "rozgar-vyapar",
-    "stateSlug": "central",
-    "schemeSlug": "pm-vishwakarma-yojana"
   }
 ]
